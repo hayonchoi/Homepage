@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "LYe1Em67sujF29cREdXNJ"
+uri = "file://artifacts/research-site/public/hero-bg.png"
+type = "image"
+title = "Modern AI lab hero image"
+
+[[generated]]
+id = "55JeFD41Xer7CFnRNs6E9"
+uri = "file://artifacts/research-site/public/professor-choi.png"
+type = "image"
+title = "Professor Headshot"
+
+[[generated]]
+id = "hgcX-tuUl5hudnLnTQ91Q"
+uri = "file://artifacts/research-site/public/research-ai.png"
+type = "image"
+title = "Abstract neural network"
+
+[[generated]]
+id = "3zZDvKyG3IsdGqvTcgVA2"
+uri = "file://artifacts/research-site/public/research-robotics.png"
+type = "image"
+title = "Robotics arm manipulating objects"
+
+[[generated]]
+id = "BAZheRInZDv4ucUcm---d"
+uri = "file://artifacts/research-site/public/research-vision.png"
+type = "image"
+title = "Computer vision object detection"
