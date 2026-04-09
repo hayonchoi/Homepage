@@ -14,6 +14,91 @@ const fadeInUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
 };
 
+const getInitials = (name: string) => {
+  return name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+};
+
+const mastersStudents = [
+  {
+    id: "ms1",
+    name: "Han Soo Bin",
+    nameKo: "한수빈",
+    education: "B.S. Health Convergence & Biology (Double Major), Ewha Womans University, 2024",
+    research: "Examining how climate change alters invasive species dynamics and exploring the potential implications for emerging infectious disease risks.",
+    keywords: ["Climate Change", "Invasive Species", "Infectious Diseases"],
+    email: "soobin13329@kaist.ac.kr"
+  }
+];
+
+const interns = [
+  {
+    id: "intern1",
+    name: "SeungMi Kim",
+    nameKo: "김승미",
+    education: "M.S. Graduate School of Carbon Neutrality, UNIST, 2026 / B.S. Urban Earth and Environmental Engineering, UNIST, 2024",
+    research: "Understanding the health impacts of air quality and climate change through machine learning and data-driven analysis.",
+    keywords: ["Climate Change", "Health Impact Assessment", "Machine-Learning Application"],
+    email: "sngmi510@gmail.com"
+  },
+  {
+    id: "intern2",
+    name: "Jang Eung Pyo",
+    nameKo: "장응표",
+    education: "B.S. Environmental Engineering & Biological Sciences (Double Major), Keimyung University, 2026",
+    research: "Urban ecology and nature–health relationships, focusing on green space, blue space, and biodiversity exposure using GIS and ecological modeling approaches.",
+    keywords: ["Urban Ecology", "Nature & Health", "GIS / Remote Sensing"],
+    email: "yes_explorer@naver.com"
+  }
+];
+
+function MemberCard({ member }: { member: typeof mastersStudents[0] }) {
+  return (
+    <motion.div
+      variants={fadeInUp}
+      className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all group"
+      data-testid={`member-${member.id}`}
+    >
+      <div className="h-36 flex items-center justify-center bg-primary/5 group-hover:bg-accent/5 transition-colors">
+        <span className="font-serif text-4xl font-bold text-primary/30 group-hover:text-accent/40 transition-colors">
+          {getInitials(member.name)}
+        </span>
+      </div>
+      <div className="p-6">
+        <h3 className="font-serif text-xl font-bold text-primary group-hover:text-accent transition-colors">
+          {member.name}
+        </h3>
+        <p className="text-sm text-gray-400 mb-4">{member.nameKo}</p>
+
+        <div className="mb-3">
+          <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Education</p>
+          <p className="text-sm text-gray-600 leading-relaxed">{member.education}</p>
+        </div>
+
+        <div className="mb-4">
+          <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Research Interest</p>
+          <p className="text-sm text-gray-700 leading-relaxed">{member.research}</p>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {member.keywords.map(kw => (
+            <span key={kw} className="text-xs px-2 py-0.5 rounded-full bg-accent/10 text-accent font-medium">{kw}</span>
+          ))}
+        </div>
+
+        <div className="pt-4 border-t border-gray-100">
+          <a
+            href={`mailto:${member.email}`}
+            className="flex items-center text-sm text-gray-500 hover:text-accent transition-colors"
+          >
+            <Mail size={14} className="mr-2" />
+            {member.email}
+          </a>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function People() {
   return (
     <div className="min-h-screen bg-gray-50 pt-12 pb-24">
@@ -35,7 +120,7 @@ export default function People() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-24"
+          className="mb-20"
         >
           <h2 className="text-sm font-bold tracking-widest uppercase text-accent mb-6 flex items-center">
             <span className="w-8 h-px bg-accent mr-3"></span> Principal Investigator
@@ -80,29 +165,41 @@ export default function People() {
           </div>
         </motion.div>
 
-        {/* Join the Team */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-        >
+        {/* Master's Students */}
+        <div className="mb-20">
           <h2 className="text-sm font-bold tracking-widest uppercase text-accent mb-8 flex items-center">
-            <span className="w-8 h-px bg-accent mr-3"></span> Join the Team
+            <span className="w-8 h-px bg-accent mr-3"></span> Master's Student
           </h2>
-
-          <motion.div variants={fadeInUp} className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
-            <p className="text-lg text-gray-600 leading-relaxed mb-6">
-              We are actively recruiting motivated students and researchers interested in climate change, environmental health, and public health. If you are passionate about using data science and geospatial methods to understand how climate impacts human health, we would love to hear from you.
-            </p>
-            <a
-              href="/contact"
-              className="inline-flex items-center bg-primary hover:bg-accent text-white px-6 py-3 rounded-md font-medium transition-colors"
-            >
-              <Mail size={18} className="mr-2" /> Contact Prof. Choi
-            </a>
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
+            {mastersStudents.map(member => (
+              <MemberCard key={member.id} member={member} />
+            ))}
           </motion.div>
-        </motion.div>
+        </div>
+
+        {/* Intern Researchers */}
+        <div className="mb-20">
+          <h2 className="text-sm font-bold tracking-widest uppercase text-accent mb-8 flex items-center">
+            <span className="w-8 h-px bg-accent mr-3"></span> Intern Researchers
+          </h2>
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
+            {interns.map(member => (
+              <MemberCard key={member.id} member={member} />
+            ))}
+          </motion.div>
+        </div>
       </div>
     </div>
   );
