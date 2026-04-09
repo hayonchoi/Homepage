@@ -5,12 +5,12 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
-  { path: "/", label: "Home", ko: "홈" },
-  { path: "/research", label: "Research", ko: "연구" },
-  { path: "/publications", label: "Publications", ko: "출판물" },
-  { path: "/people", label: "People", ko: "구성원" },
-  { path: "/news", label: "News", ko: "소식" },
-  { path: "/contact", label: "Join Us", ko: "지원하기" },
+  { path: "/", label: "Home" },
+  { path: "/research", label: "Research" },
+  { path: "/publications", label: "Publications" },
+  { path: "/people", label: "People" },
+  { path: "/news", label: "News" },
+  { path: "/contact", label: "Join Us" },
 ];
 
 export function Navbar() {
@@ -52,7 +52,7 @@ export function Navbar() {
               isScrolled ? "text-primary/70" : "text-white/70"
             )}
           >
-            에이치최 연구실
+            Hayon Michelle Choi Research Group
           </span>
         </Link>
 
@@ -65,9 +65,7 @@ export function Navbar() {
               className={cn(
                 "relative text-sm font-medium transition-colors hover:text-accent outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm",
                 location === item.path
-                  ? isScrolled
-                    ? "text-accent"
-                    : "text-accent"
+                  ? "text-accent"
                   : isScrolled
                   ? "text-gray-600"
                   : "text-white/80"
@@ -121,7 +119,7 @@ export function Navbar() {
                     location === item.path ? "text-accent" : "text-gray-800"
                   )}
                 >
-                  {item.label} <span className="text-sm text-gray-400 ml-2">{item.ko}</span>
+                  {item.label}
                 </Link>
               ))}
             </div>
