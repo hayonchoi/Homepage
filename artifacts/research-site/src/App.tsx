@@ -11,6 +11,7 @@ import People from "@/pages/People";
 import News from "@/pages/News";
 import Contact from "@/pages/Contact";
 import Collaborations from "@/pages/Collaborations";
+import PhotoGallery from "@/pages/PhotoGallery";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ function Router() {
         <Route path="/news" component={News} />
         <Route path="/contact" component={Contact} />
         <Route path="/collaborations" component={Collaborations} />
+        <Route path="/gallery" component={PhotoGallery} />
         <Route component={NotFound} />
       </Switch>
     </div>
