@@ -3,11 +3,19 @@ import { Calendar, ExternalLink } from "lucide-react";
 
 const newsItems = [
   {
-    id: 1,
-    date: "Jun 2025",
-    title: "STEP Lab officially launched at KAIST",
+    id: 4,
+    date: "Mar 2026",
+    title: "New paper: Perinatal air pollution exposure and autism spectrum disorder",
+    category: "Publication",
+    content: "Our paper 'Perinatal exposure to gaseous pollutants and autism spectrum disorder in children: A nested case-control study in the Nurses' Health Study II cohort' has been published in Environmental Science and Pollution Research (2026). The study examines the relationship between gaseous pollutant exposure during the perinatal period and autism risk.",
+    link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xcD-PDIAAAAJ&sortby=pubdate&citation_for_view=xcD-PDIAAAAJ:ns9cj8rnVeAC"
+  },
+  {
+    id: 3,
+    date: "Feb 2026",
+    title: "SeungMi Kim and Jang Eung Pyo join as Intern Researchers",
     category: "Lab News",
-    content: "The STEP Lab (Smart Transformation for Environmental Public-health) has officially opened at the Graduate School of Green Growth & Sustainability, KAIST. Prof. Hayon Michelle Choi joins KAIST as Assistant Professor, bringing her expertise in climate change, environmental epidemiology, and public health.",
+    content: "We are excited to welcome two new intern researchers: SeungMi Kim (김승미) from UNIST and Jang Eung Pyo (장응표) from Keimyung University. Their research will span air quality health impacts, machine learning applications, and urban ecology.",
     link: ""
   },
   {
@@ -19,20 +27,12 @@ const newsItems = [
     link: ""
   },
   {
-    id: 3,
-    date: "Feb 2026",
-    title: "SeungMi Kim and Jang Eung Pyo join as Intern Researchers",
+    id: 1,
+    date: "Jun 2025",
+    title: "STEP Lab officially launched at KAIST",
     category: "Lab News",
-    content: "We are excited to welcome two new intern researchers: SeungMi Kim (김승미) from UNIST and Jang Eung Pyo (장응표) from Keimyung University. Their research will span air quality health impacts, machine learning applications, and urban ecology.",
+    content: "The STEP Lab (Smart Transformation for Environmental Public-health) has officially opened at the Graduate School of Green Growth & Sustainability, KAIST. Prof. Hayon Michelle Choi joins KAIST as Assistant Professor, bringing her expertise in climate change, environmental epidemiology, and public health.",
     link: ""
-  },
-  {
-    id: 4,
-    date: "Mar 2026",
-    title: "New paper: Perinatal air pollution exposure and autism spectrum disorder",
-    category: "Publication",
-    content: "Our paper 'Perinatal exposure to gaseous pollutants and autism spectrum disorder in children: A nested case-control study in the Nurses' Health Study II cohort' has been published in Environmental Science and Pollution Research (2026). The study examines the relationship between gaseous pollutant exposure during the perinatal period and autism risk.",
-    link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xcD-PDIAAAAJ&sortby=pubdate&citation_for_view=xcD-PDIAAAAJ:ns9cj8rnVeAC"
   }
 ];
 
