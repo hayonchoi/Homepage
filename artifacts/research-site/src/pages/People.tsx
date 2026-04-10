@@ -173,11 +173,11 @@ export default function People() {
               <div className="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100">
                 <div className="flex flex-col lg:flex-row">
                   {/* Photo */}
-                  <div className="lg:w-72 flex-shrink-0">
+                  <div className="lg:w-56 flex-shrink-0">
                     <img
                       src={professorPhoto}
                       alt="Prof. Hayon Michelle Choi"
-                      className="w-full h-72 lg:h-full object-cover object-top"
+                      className="w-full h-[26rem] lg:h-full object-cover object-top"
                     />
                   </div>
 
