@@ -215,37 +215,20 @@ export default function People() {
                       and Prof. Stefania Papatheodorou at Harvard University, studying the association between environmental hazards and neurodevelopmental disorders of children. At KAIST, Hayon aims to expand the work mitigating the health disparities from climate change through technology and data-driven solutions.
                     </p>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                      <div>
-                        <h4 className="text-xs font-bold tracking-widest uppercase text-primary/50 mb-4">Education &amp; Experience</h4>
-                        <ul className="space-y-3">
-                          {education.map((e, i) => (
-                            <li key={i} className="flex gap-3 text-sm">
-                              <span className="text-accent font-mono whitespace-nowrap flex-shrink-0">{e.years}</span>
-                              <span>
-                                <span className="font-semibold text-primary">{e.role}</span>
-                                <br />
-                                <span className="text-gray-500">{e.place}</span>
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-bold tracking-widest uppercase text-primary/50 mb-4">Honors &amp; Awards</h4>
-                        <ul className="space-y-3">
-                          {awards.map((a, i) => (
-                            <li key={i} className="flex gap-3 text-sm">
-                              <span className="text-accent font-mono flex-shrink-0">{a.year}</span>
-                              <span>
-                                <span className="font-semibold text-primary">{a.award}</span>
-                                <br />
-                                <span className="text-gray-500">{a.org}</span>
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                    <div>
+                      <h4 className="text-xs font-bold tracking-widest uppercase text-primary/50 mb-4">Education &amp; Experience</h4>
+                      <ul className="space-y-3">
+                        {education.map((e, i) => (
+                          <li key={i} className="flex gap-3 text-sm">
+                            <span className="text-accent font-mono whitespace-nowrap flex-shrink-0">{e.years}</span>
+                            <span>
+                              <span className="font-semibold text-primary">{e.role}</span>
+                              <br />
+                              <span className="text-gray-500">{e.place}</span>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 </div>
