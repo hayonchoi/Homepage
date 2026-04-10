@@ -64,63 +64,61 @@ export default function Collaborations() {
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
-          className="space-y-10"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
         >
           {collaborators.map((collab) => (
             <motion.div
               key={collab.id}
               variants={fadeInUp}
-              className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden"
+              className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col"
             >
-              <div className="flex flex-col md:flex-row">
-                {/* Left logo panel */}
-                <div className="md:w-64 bg-primary/5 flex flex-col items-center justify-center p-10 gap-6 border-b md:border-b-0 md:border-r border-gray-100 min-h-[220px]">
-                  <img
-                    src={collab.logo}
-                    alt={collab.institution}
-                    className="h-20 w-auto max-w-[160px] object-contain"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).style.display = "none";
-                    }}
-                  />
-                  <div className="text-center">
-                    <p className="text-xs font-semibold text-primary/60 mb-1">{collab.institution}</p>
-                    <span className="text-xs text-gray-400 font-medium">{collab.location}</span>
-                  </div>
+              {/* Top logo panel */}
+              <div className="bg-primary/5 flex flex-col items-center justify-center py-10 px-8 gap-4 border-b border-gray-100">
+                <img
+                  src={collab.logo}
+                  alt={collab.institution}
+                  className="h-16 w-auto max-w-[180px] object-contain"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).style.display = "none";
+                  }}
+                />
+                <div className="text-center">
+                  <p className="text-xs font-semibold text-primary/60 mb-0.5">{collab.institution}</p>
+                  <span className="text-xs text-gray-400 font-medium">{collab.location}</span>
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="flex-1 p-8">
+                <div className="mb-1">
+                  <span className="text-xs font-bold tracking-widest uppercase text-accent">{collab.department}</span>
+                </div>
+                <h2 className="font-serif text-2xl font-bold text-primary mb-1">{collab.lab}</h2>
+                <p className="text-sm text-gray-400 mb-1">PI: <span className="font-medium text-gray-600">{collab.pi}</span></p>
+                <div className="w-10 h-0.5 bg-accent/40 my-4"></div>
+
+                <p className="text-gray-600 leading-relaxed text-sm mb-5">{collab.description}</p>
+
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {collab.topics.map((topic) => (
+                    <span
+                      key={topic}
+                      className="text-xs px-3 py-1 rounded-full bg-accent/10 text-accent font-medium"
+                    >
+                      {topic}
+                    </span>
+                  ))}
                 </div>
 
-                {/* Content */}
-                <div className="flex-1 p-8 md:p-12">
-                  <div className="mb-1">
-                    <span className="text-xs font-bold tracking-widest uppercase text-accent">{collab.department}</span>
-                  </div>
-                  <h2 className="font-serif text-2xl md:text-3xl font-bold text-primary mb-1">{collab.lab}</h2>
-                  <p className="text-sm text-gray-400 mb-1">Principal Investigator: <span className="font-medium text-gray-600">{collab.pi}</span></p>
-                  <div className="w-12 h-0.5 bg-accent/40 my-5"></div>
-
-                  <p className="text-gray-600 leading-relaxed mb-6">{collab.description}</p>
-
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {collab.topics.map((topic) => (
-                      <span
-                        key={topic}
-                        className="text-xs px-3 py-1 rounded-full bg-accent/10 text-accent font-medium"
-                      >
-                        {topic}
-                      </span>
-                    ))}
-                  </div>
-
-                  <a
-                    href={collab.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-accent transition-colors group"
-                  >
-                    Visit Lab Website
-                    <ExternalLink size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </a>
-                </div>
+                <a
+                  href={collab.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-accent transition-colors group"
+                >
+                  Visit Lab Website
+                  <ExternalLink size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
               </div>
             </motion.div>
           ))}
