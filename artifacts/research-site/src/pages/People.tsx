@@ -78,11 +78,11 @@ function StudentCard({ member }: { member: typeof students[0] }) {
       className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all group"
       data-testid={`member-${member.id}`}
     >
-      <div className="h-48 overflow-hidden bg-gray-100">
+      <div className="h-64 overflow-hidden bg-gray-100">
         <img
           src={member.photo}
           alt={member.name}
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover object-center"
         />
       </div>
       <div className="p-6">
@@ -258,7 +258,7 @@ export default function People() {
                 variants={staggerContainer}
                 initial="hidden"
                 animate="visible"
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
               >
                 {students.map(member => (
                   <StudentCard key={member.id} member={member} />

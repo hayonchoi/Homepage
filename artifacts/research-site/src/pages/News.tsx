@@ -4,14 +4,38 @@ import { Calendar, ExternalLink } from "lucide-react";
 const newsItems = [
   {
     id: 1,
-    date: "2026",
-    title: "New paper published on perinatal air pollution exposure and autism spectrum disorder",
-    category: "Publication",
-    content: "Our new paper 'Perinatal exposure to gaseous pollutants and autism spectrum disorder in children: A nested case-control study in the Nurses' Health Study II cohort' has been published in Environmental Science and Pollution Research (2026). The study examines the relationship between gaseous pollutant exposure during the perinatal period and autism risk.",
-    link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xcD-PDIAAAAJ&sortby=pubdate&citation_for_view=xcD-PDIAAAAJ:ns9cj8rnVeAC"
+    date: "Mar 2025",
+    title: "STEP Lab officially launched at KAIST",
+    category: "Lab News",
+    content: "The STEP Lab (Smart Transformation for Environmental Public-health) has officially opened at the Graduate School of Green Growth & Sustainability, KAIST. Prof. Hayon Michelle Choi joins KAIST as Assistant Professor, bringing her expertise in climate change, environmental epidemiology, and public health.",
+    link: ""
   },
   {
     id: 2,
+    date: "Mar 2025",
+    title: "Han Soo Bin joins STEP Lab as M.S. Student",
+    category: "Lab News",
+    content: "We welcome Han Soo Bin (한수빈) as our first M.S. student. Soo Bin received her B.S. in Health Convergence & Biology (Double Major) from Ewha Womans University (2024). Her research will focus on climate change, invasive species dynamics, and emerging infectious disease risks.",
+    link: ""
+  },
+  {
+    id: 3,
+    date: "Mar 2025",
+    title: "SeungMi Kim and Jang Eung Pyo join as Intern Researchers",
+    category: "Lab News",
+    content: "We are excited to welcome two new intern researchers: SeungMi Kim (김승미) from UNIST and Jang Eung Pyo (장응표) from Keimyung University. Their research will span air quality health impacts, machine learning applications, and urban ecology.",
+    link: ""
+  },
+  {
+    id: 4,
+    date: "2026",
+    title: "New paper: Perinatal air pollution exposure and autism spectrum disorder",
+    category: "Publication",
+    content: "Our paper 'Perinatal exposure to gaseous pollutants and autism spectrum disorder in children: A nested case-control study in the Nurses' Health Study II cohort' has been published in Environmental Science and Pollution Research (2026). The study examines the relationship between gaseous pollutant exposure during the perinatal period and autism risk.",
+    link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xcD-PDIAAAAJ&sortby=pubdate&citation_for_view=xcD-PDIAAAAJ:ns9cj8rnVeAC"
+  },
+  {
+    id: 5,
     date: "2026",
     title: "New paper: Fine particulate matter and mortality across subpopulations",
     category: "Publication",
@@ -19,7 +43,15 @@ const newsItems = [
     link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xcD-PDIAAAAJ&sortby=pubdate&citation_for_view=xcD-PDIAAAAJ:RGFaLdJalmkC"
   },
   {
-    id: 3,
+    id: 6,
+    date: "2025",
+    title: "Presentation at ISEE 2025",
+    category: "Presentation",
+    content: "Prof. Choi presented research on climate change and environmental health disparities at the International Society for Environmental Epidemiology (ISEE) Annual Conference 2025.",
+    link: ""
+  },
+  {
+    id: 7,
     date: "2025",
     title: "New paper: Early childhood greenspace exposure and neurodevelopmental delays",
     category: "Publication",
@@ -27,7 +59,7 @@ const newsItems = [
     link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xcD-PDIAAAAJ&sortby=pubdate&citation_for_view=xcD-PDIAAAAJ:JV2RwH3_ST0C"
   },
   {
-    id: 4,
+    id: 8,
     date: "2025",
     title: "New paper: Temperature and firearm mortality trends",
     category: "Publication",
@@ -35,7 +67,7 @@ const newsItems = [
     link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xcD-PDIAAAAJ&sortby=pubdate&citation_for_view=xcD-PDIAAAAJ:maZDTaKrznsC"
   },
   {
-    id: 5,
+    id: 9,
     date: "2025",
     title: "New paper: Does greenspace reduce the temperature-crime link?",
     category: "Publication",
@@ -43,7 +75,7 @@ const newsItems = [
     link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xcD-PDIAAAAJ&sortby=pubdate&citation_for_view=xcD-PDIAAAAJ:blknAaTinKkC"
   },
   {
-    id: 6,
+    id: 10,
     date: "2025",
     title: "New paper: Particulate matter and heart rate variability — NPJ Digital Medicine",
     category: "Publication",
@@ -51,7 +83,7 @@ const newsItems = [
     link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xcD-PDIAAAAJ&sortby=pubdate&citation_for_view=xcD-PDIAAAAJ:bEWYMUwI8FkC"
   },
   {
-    id: 7,
+    id: 11,
     date: "2025",
     title: "New paper: Health impacts of US energy transitions by 2050",
     category: "Publication",
@@ -59,7 +91,7 @@ const newsItems = [
     link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xcD-PDIAAAAJ&sortby=pubdate&citation_for_view=xcD-PDIAAAAJ:R3hNpaxXUhUC"
   },
   {
-    id: 8,
+    id: 12,
     date: "2024",
     title: "Paper published: Temperature, crime, and violence — EHP",
     category: "Publication",
@@ -67,7 +99,7 @@ const newsItems = [
     link: "https://ehp.niehs.nih.gov/doi/full/10.1289/EHP14300"
   },
   {
-    id: 9,
+    id: 13,
     date: "2022",
     title: "Paper published: Greenness, heat, and mortality — eBioMedicine",
     category: "Publication",
@@ -75,7 +107,7 @@ const newsItems = [
     link: "https://www.thelancet.com/journals/ebiom/article/PIIS2352-3964%2822%2900433-9/fulltext"
   },
   {
-    id: 10,
+    id: 14,
     date: "2021",
     title: "Paper published: Temperature-mortality in North Carolina — Science of The Total Environment",
     category: "Publication",
@@ -100,7 +132,8 @@ const fadeInUp = {
 const categoryColors: Record<string, string> = {
   "Publication": "bg-accent/10 text-accent border-accent/20",
   "Award": "bg-amber-50 text-amber-700 border-amber-200",
-  "Lab News": "bg-blue-50 text-blue-700 border-blue-200",
+  "Lab News": "bg-emerald-50 text-emerald-700 border-emerald-200",
+  "Presentation": "bg-blue-50 text-blue-700 border-blue-200",
 };
 
 export default function News() {
