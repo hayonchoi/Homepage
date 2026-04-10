@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
-const imgClimateHealth = `${import.meta.env.BASE_URL}research-climate-health.png`;
+const imgClimateHealth = `${import.meta.env.BASE_URL}research-climate-health.jpg`;
 const imgGreenspace = `${import.meta.env.BASE_URL}research-greenspace.png`;
 const imgTechnology = `${import.meta.env.BASE_URL}research-technology.png`;
 
