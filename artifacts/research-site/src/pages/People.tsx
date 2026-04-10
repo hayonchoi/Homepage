@@ -34,6 +34,7 @@ const awards = [
   { award: "Oral Presentation Award", org: "The Korean Society of Health Informatics and Statistics", year: "2016" },
 ];
 
+const BASE = import.meta.env.BASE_URL;
 const students = [
   {
     id: "ms1",
@@ -43,7 +44,8 @@ const students = [
     education: "B.S. Health Convergence & Biology (Double Major), Ewha Womans University, 2024",
     research: "Examining how climate change alters invasive species dynamics and exploring the potential implications for emerging infectious disease risks.",
     keywords: ["Climate Change", "Invasive Species", "Infectious Diseases"],
-    email: "soobin13329@kaist.ac.kr"
+    email: "soobin13329@kaist.ac.kr",
+    photo: `${BASE}student-hansubin.png`
   },
   {
     id: "intern1",
@@ -53,7 +55,8 @@ const students = [
     education: "M.S. Graduate School of Carbon Neutrality, UNIST, 2026 / B.S. Urban Earth and Environmental Engineering, UNIST, 2024",
     research: "Understanding the health impacts of air quality and climate change through machine learning and data-driven analysis.",
     keywords: ["Climate Change", "Health Impact Assessment", "Machine-Learning Application"],
-    email: "sngmi510@gmail.com"
+    email: "sngmi510@gmail.com",
+    photo: `${BASE}student-kimseungmi.png`
   },
   {
     id: "intern2",
@@ -63,7 +66,8 @@ const students = [
     education: "B.S. Environmental Engineering & Biological Sciences (Double Major), Keimyung University, 2026",
     research: "Urban ecology and nature–health relationships, focusing on green space, blue space, and biodiversity exposure using GIS and ecological modeling approaches.",
     keywords: ["Urban Ecology", "Nature & Health", "GIS / Remote Sensing"],
-    email: "yes_explorer@naver.com"
+    email: "yes_explorer@naver.com",
+    photo: `${BASE}student-jangeungpyo.png`
   }
 ];
 
@@ -74,7 +78,13 @@ function StudentCard({ member }: { member: typeof students[0] }) {
       className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all group"
       data-testid={`member-${member.id}`}
     >
-      <div className="h-2 bg-accent/30 group-hover:bg-accent transition-colors"></div>
+      <div className="h-48 overflow-hidden bg-gray-100">
+        <img
+          src={member.photo}
+          alt={member.name}
+          className="w-full h-full object-cover object-top"
+        />
+      </div>
       <div className="p-6">
         <div className="mb-1">
           <span className="text-xs font-bold tracking-widest uppercase text-accent/70">{member.role}</span>
