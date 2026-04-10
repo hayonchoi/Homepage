@@ -75,50 +75,41 @@ function StudentCard({ member }: { member: typeof students[0] }) {
   return (
     <motion.div
       variants={fadeInUp}
-      className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all group"
+      className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all group flex flex-row"
       data-testid={`member-${member.id}`}
     >
-      <div className="h-64 overflow-hidden bg-gray-100">
+      {/* Photo — left side */}
+      <div className="w-36 flex-shrink-0 overflow-hidden bg-gray-100">
         <img
           src={member.photo}
           alt={member.name}
           className="w-full h-full object-cover object-center"
         />
       </div>
-      <div className="p-6">
-        <div className="mb-1">
-          <span className="text-xs font-bold tracking-widest uppercase text-accent/70">{member.role}</span>
-        </div>
-        <h3 className="font-serif text-xl font-bold text-primary group-hover:text-accent transition-colors">
+      {/* Info — right side */}
+      <div className="flex-1 p-5 min-w-0">
+        <span className="text-xs font-bold tracking-widest uppercase text-accent/70">{member.role}</span>
+        <h3 className="font-serif text-lg font-bold text-primary group-hover:text-accent transition-colors mt-0.5">
           {member.name}
         </h3>
-        <p className="text-sm text-gray-400 mb-4">{member.nameKo}</p>
+        <p className="text-xs text-gray-400 mb-3">{member.nameKo}</p>
 
-        <div className="mb-3">
-          <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Education</p>
-          <p className="text-sm text-gray-600 leading-relaxed">{member.education}</p>
-        </div>
+        <p className="text-xs text-gray-500 leading-relaxed mb-2">{member.education}</p>
+        <p className="text-xs text-gray-700 leading-relaxed mb-3">{member.research}</p>
 
-        <div className="mb-4">
-          <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Research Interest</p>
-          <p className="text-sm text-gray-700 leading-relaxed">{member.research}</p>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5 mb-4">
+        <div className="flex flex-wrap gap-1 mb-3">
           {member.keywords.map(kw => (
             <span key={kw} className="text-xs px-2 py-0.5 rounded-full bg-accent/10 text-accent font-medium">{kw}</span>
           ))}
         </div>
 
-        <div className="pt-4 border-t border-gray-100">
-          <a
-            href={`mailto:${member.email}`}
-            className="flex items-center text-sm text-gray-500 hover:text-accent transition-colors"
-          >
-            <Mail size={14} className="mr-2" />
-            {member.email}
-          </a>
-        </div>
+        <a
+          href={`mailto:${member.email}`}
+          className="flex items-center text-xs text-gray-400 hover:text-accent transition-colors"
+        >
+          <Mail size={12} className="mr-1.5" />
+          {member.email}
+        </a>
       </div>
     </motion.div>
   );
@@ -258,7 +249,7 @@ export default function People() {
                 variants={staggerContainer}
                 initial="hidden"
                 animate="visible"
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+                className="grid grid-cols-1 lg:grid-cols-2 gap-6"
               >
                 {students.map(member => (
                   <StudentCard key={member.id} member={member} />
