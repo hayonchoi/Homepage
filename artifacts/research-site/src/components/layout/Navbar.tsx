@@ -11,6 +11,7 @@ const navItems = [
   { path: "/publications", label: "Publications" },
   { path: "/people", label: "People" },
   { path: "/news", label: "News" },
+  { path: "/collaborations", label: "Collaborations" },
   { path: "/contact", label: "Join Us" },
 ];
 

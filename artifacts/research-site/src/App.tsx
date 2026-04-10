@@ -10,6 +10,7 @@ import Publications from "@/pages/Publications";
 import People from "@/pages/People";
 import News from "@/pages/News";
 import Contact from "@/pages/Contact";
+import Collaborations from "@/pages/Collaborations";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ function Router() {
         <Route path="/people" component={People} />
         <Route path="/news" component={News} />
         <Route path="/contact" component={Contact} />
+        <Route path="/collaborations" component={Collaborations} />
         <Route component={NotFound} />
       </Switch>
     </div>
