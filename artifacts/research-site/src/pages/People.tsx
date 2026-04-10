@@ -20,6 +20,8 @@ const education = [
   { years: "2025 – present", role: "Assistant Professor", place: "Graduate School of Green Growth & Sustainability, KAIST" },
   { years: "2023 – 2025", role: "Postdoctoral Fellow", place: "T.H. Chan School of Public Health, Harvard University" },
   { years: "2019 – 2023", role: "Ph.D. Environmental Studies", place: "Yale University" },
+  { years: "", role: "M.S. Biostatistics & Epidemiology", place: "Graduate School of Public Health, Seoul National University" },
+  { years: "", role: "B.S. Education & Statistics (Double-Major)", place: "Korea University" },
 ];
 
 const awards = [
@@ -219,7 +221,11 @@ export default function People() {
                       <ul className="space-y-3">
                         {education.map((e, i) => (
                           <li key={i} className="flex gap-3 text-sm">
-                            <span className="text-accent font-mono whitespace-nowrap flex-shrink-0">{e.years}</span>
+                            {e.years ? (
+                              <span className="text-accent font-mono whitespace-nowrap flex-shrink-0">{e.years}</span>
+                            ) : (
+                              <span className="w-[5.5rem] flex-shrink-0" />
+                            )}
                             <span>
                               <span className="font-semibold text-primary">{e.role}</span>
                               <br />
