@@ -23,40 +23,32 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background w-full overflow-hidden">
       {/* Hero Section */}
-      <section className="relative h-[90vh] md:h-screen flex items-center justify-center bg-primary text-white overflow-hidden pt-20">
+      <section className="relative h-[90vh] md:h-screen flex items-end justify-start bg-primary text-white overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
           <img
             src={heroBg}
             alt="Research background"
-            className="w-full h-full object-cover opacity-30 mix-blend-overlay"
+            className="w-full h-full object-cover opacity-80"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/10 to-transparent"></div>
         </div>
 
-        <div className="container mx-auto px-6 md:px-12 relative z-10">
+        <div className="container mx-auto px-6 md:px-12 relative z-10 pb-20 md:pb-28">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={staggerContainer}
-            className="max-w-4xl"
+            className="max-w-xl"
           >
             <motion.div variants={fadeInUp} className="mb-6">
               <img src={logo} alt="STEP LAB" className="h-20 w-auto" />
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="mb-4">
+            <motion.div variants={fadeInUp} className="mb-8">
               <span className="inline-block py-1 px-3 border border-accent/50 bg-accent/10 text-accent rounded-full text-xs font-medium tracking-widest uppercase backdrop-blur-sm">
                 KAIST
               </span>
             </motion.div>
-
-            <motion.h1 variants={fadeInUp} className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
-              Smart Transformation for <span className="text-accent italic">Environmental Public-health</span>
-            </motion.h1>
-
-            <motion.p variants={fadeInUp} className="text-lg md:text-xl text-gray-300 max-w-2xl mb-10 leading-relaxed font-light">
-              Pioneering the Smart Transformation of Environmental Data into Public Health Protection. We utilize spatiotemporal data to examine the relationships between climate extremes and human health, developing technology-based solutions including smartphone applications and early warning systems.
-            </motion.p>
 
             <motion.div variants={fadeInUp} className="flex flex-wrap gap-4">
               <Link
