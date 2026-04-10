@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Mail, GraduationCap, ExternalLink } from "lucide-react";
+const professorPhoto = `${import.meta.env.BASE_URL}professor-choi.png`;
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -127,7 +128,15 @@ export default function People() {
           </h2>
 
           <div className="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100">
-            <div className="p-8 md:p-12">
+            <div className="flex flex-col md:flex-row">
+              <div className="md:w-64 md:flex-shrink-0">
+                <img
+                  src={professorPhoto}
+                  alt="Prof. Hayon Michelle Choi"
+                  className="w-full h-64 md:h-full object-cover object-top"
+                />
+              </div>
+            <div className="p-8 md:p-12 flex-1">
               <h3 className="font-serif text-4xl font-bold text-primary mb-2">Hayon Michelle Choi</h3>
               <p className="text-accent font-medium mb-6">Principal Investigator, STEP Lab, KAIST</p>
 
@@ -161,6 +170,7 @@ export default function People() {
                   <ExternalLink size={16} className="mr-2" /> Google Scholar
                 </a>
               </div>
+            </div>
             </div>
           </div>
         </motion.div>
