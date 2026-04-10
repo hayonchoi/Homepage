@@ -39,23 +39,23 @@ export function Navbar() {
       )}
       data-testid="layout-navbar"
     >
-      <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
+      <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
         <Link href="/" className="group flex items-center gap-3">
           <img
             src={logo}
             alt="STEP LAB logo"
-            className="h-12 w-auto"
+            className="h-10 w-auto"
           />
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center space-x-8">
+        <nav className="hidden md:flex items-center space-x-5">
           {navItems.map((item) => (
             <Link
               key={item.path}
               href={item.path}
               className={cn(
-                "relative text-sm font-medium transition-colors hover:text-accent outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm",
+                "relative text-[13px] font-medium transition-colors hover:text-accent outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm",
                 location === item.path
                   ? "text-accent"
                   : isScrolled
