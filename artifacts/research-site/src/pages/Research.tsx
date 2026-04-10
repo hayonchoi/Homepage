@@ -89,15 +89,14 @@ export default function Research() {
               className={`flex flex-col ${index % 2 !== 0 ? "lg:flex-row-reverse" : "lg:flex-row"} gap-12 lg:gap-16 items-center`}
             >
               {/* Image */}
-              <div className="w-full lg:w-1/2">
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] group">
+              <div className="w-full lg:w-5/12 flex justify-center">
+                <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-square w-72 md:w-80 group">
                   <img
                     src={area.image}
                     alt={area.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 border border-black/10 rounded-2xl z-10 pointer-events-none"></div>
-                  <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
                 </div>
               </div>
 
