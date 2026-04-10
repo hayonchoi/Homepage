@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+const logo = `${import.meta.env.BASE_URL}step-lab-logo-transparent.png`;
 
 const navItems = [
   { path: "/", label: "Home" },
@@ -31,29 +32,18 @@ export function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent",
         isScrolled
-          ? "bg-white/90 backdrop-blur-md border-gray-200 shadow-sm py-4"
-          : "bg-primary text-primary-foreground py-6"
+          ? "bg-white/90 backdrop-blur-md border-gray-200 shadow-sm py-3"
+          : "bg-primary text-primary-foreground py-4"
       )}
       data-testid="layout-navbar"
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <Link href="/" className="group flex flex-col">
-          <span
-            className={cn(
-              "font-serif text-2xl font-bold tracking-tight transition-colors",
-              isScrolled ? "text-primary" : "text-white"
-            )}
-          >
-            Hchoi Lab
-          </span>
-          <span
-            className={cn(
-              "text-[0.65rem] font-medium tracking-widest uppercase transition-colors opacity-80",
-              isScrolled ? "text-primary/70" : "text-white/70"
-            )}
-          >
-            Hayon Michelle Choi Research Group
-          </span>
+        <Link href="/" className="group flex items-center gap-3">
+          <img
+            src={logo}
+            alt="STEP LAB logo"
+            className="h-12 w-auto"
+          />
         </Link>
 
         {/* Desktop Nav */}

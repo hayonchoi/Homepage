@@ -129,11 +129,11 @@ export default function People() {
           <div className="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100">
             <div className="p-8 md:p-12">
               <h3 className="font-serif text-4xl font-bold text-primary mb-2">Hayon Michelle Choi</h3>
-              <p className="text-accent font-medium mb-6">Assistant Professor, Gillings School of Global Public Health</p>
+              <p className="text-accent font-medium mb-6">Principal Investigator, STEP Lab, KAIST</p>
 
               <div className="prose prose-gray max-w-none mb-8 text-gray-600 space-y-4">
                 <p>
-                  Prof. Hayon Michelle Choi leads the Climate and Environmental Health research group. Her research aims to improve health and promote health equity by advancing our understanding of the impacts of climate change on health.
+                  Prof. Hayon Michelle Choi leads the STEP Lab (Smart Transformation for Environmental Public-health) at KAIST. Her research aims to improve health and promote health equity by advancing our understanding of the impacts of climate change on health.
                 </p>
                 <p>
                   The group utilizes spatiotemporal data ranging from global to individual scales to examine the relationships between climate extremes and human health. These insights are applied to develop technology-based solutions, such as smartphone applications and early warning systems.
@@ -141,8 +141,8 @@ export default function People() {
               </div>
 
               <div className="flex flex-wrap gap-4 pt-6 border-t border-gray-100">
-                <a href="mailto:hchoi@unc.edu" className="flex items-center text-sm font-medium text-gray-500 hover:text-accent transition-colors">
-                  <Mail size={16} className="mr-2" /> hchoi@unc.edu
+                <a href="mailto:hchoi@kaist.ac.kr" className="flex items-center text-sm font-medium text-gray-500 hover:text-accent transition-colors">
+                  <Mail size={16} className="mr-2" /> hchoi@kaist.ac.kr
                 </a>
                 <a
                   href="https://sites.google.com/view/hchoi-lab"

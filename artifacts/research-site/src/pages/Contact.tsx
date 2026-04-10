@@ -11,9 +11,9 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="max-w-3xl mb-16"
         >
-          <h1 className="font-serif text-5xl md:text-6xl font-bold text-primary mb-6">Join Us</h1>
+          <h1 className="font-serif text-5xl md:text-6xl font-bold text-primary mb-6">Join STEP Lab</h1>
           <p className="text-xl text-gray-600 leading-relaxed">
-            We are looking for motivated students and researchers who are passionate about climate change, environmental health, and public health equity.
+            We are looking for motivated students and researchers who are passionate about climate change, environmental health, and public health equity at KAIST.
           </p>
         </motion.div>
 
@@ -35,7 +35,7 @@ export default function Contact() {
                     Graduate Students (Ph.D. / M.S.)
                   </h3>
                   <p className="text-gray-600 mb-4 leading-relaxed">
-                    If you are interested in pursuing graduate studies with the Choi Research Group, please apply through the UNC Gillings School of Global Public Health. We encourage you to reach out to Prof. Choi in advance to discuss your research interests.
+                    If you are interested in pursuing graduate studies with the STEP Lab, please apply through the KAIST admissions process. We encourage you to reach out to Prof. Choi in advance to discuss your research interests.
                   </p>
                   <p className="text-gray-600 leading-relaxed">
                     Please email your CV, transcripts, and a brief description of your research interests with the subject line <code className="bg-gray-100 px-1.5 py-0.5 rounded text-sm text-primary">[Prospective Student] Your Name</code>.
@@ -68,7 +68,7 @@ export default function Contact() {
 
               <div className="mt-10 pt-6 border-t border-gray-100">
                 <a
-                  href="mailto:hchoi@unc.edu"
+                  href="mailto:hchoi@kaist.ac.kr"
                   className="inline-flex items-center justify-center bg-primary hover:bg-accent text-white px-6 py-3 rounded-md font-medium transition-colors w-full sm:w-auto"
                   data-testid="btn-contact-email"
                 >
@@ -95,9 +95,9 @@ export default function Contact() {
                   <div>
                     <h4 className="font-bold text-white mb-1">Location</h4>
                     <p className="text-white/80 leading-relaxed">
-                      Gillings School of Global Public Health<br />
-                      University of North Carolina at Chapel Hill<br />
-                      Chapel Hill, NC
+                      KAIST<br />
+                      Korea Advanced Institute of Science and Technology<br />
+                      Daejeon, South Korea
                     </p>
                   </div>
                 </div>
@@ -106,8 +106,8 @@ export default function Contact() {
                   <Mail size={24} className="text-accent mr-4 flex-shrink-0 mt-1" />
                   <div>
                     <h4 className="font-bold text-white mb-1">Email</h4>
-                    <a href="mailto:hchoi@unc.edu" className="text-accent hover:underline transition-colors block">
-                      hchoi@unc.edu
+                    <a href="mailto:hchoi@kaist.ac.kr" className="text-accent hover:underline transition-colors block">
+                      hchoi@kaist.ac.kr
                     </a>
                   </div>
                 </div>

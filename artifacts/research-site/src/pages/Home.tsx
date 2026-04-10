@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, ChevronRight, FileText, Users, Globe } from "lucide-react";
 const heroBg = `${import.meta.env.BASE_URL}hero-bg.png`;
+const logo = `${import.meta.env.BASE_URL}step-lab-logo-transparent.png`;
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -39,19 +40,22 @@ export default function Home() {
             variants={staggerContainer}
             className="max-w-4xl"
           >
+            <motion.div variants={fadeInUp} className="mb-6">
+              <img src={logo} alt="STEP LAB" className="h-20 w-auto" />
+            </motion.div>
+
             <motion.div variants={fadeInUp} className="mb-4">
               <span className="inline-block py-1 px-3 border border-accent/50 bg-accent/10 text-accent rounded-full text-xs font-medium tracking-widest uppercase backdrop-blur-sm">
-                Climate and Environmental Health
+                KAIST
               </span>
             </motion.div>
 
-            <motion.h1 variants={fadeInUp} className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6">
-              Hayon Michelle Choi <br />
-              <span className="text-accent italic">Research Group</span>
+            <motion.h1 variants={fadeInUp} className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+              Smart Transformation for <span className="text-accent italic">Environmental Public-health</span>
             </motion.h1>
 
             <motion.p variants={fadeInUp} className="text-lg md:text-xl text-gray-300 max-w-2xl mb-10 leading-relaxed font-light">
-              Our goal is to improve health and promote health equity by advancing our understanding of the impacts of climate change on human health. We utilize spatiotemporal data to examine the relationships between climate extremes and human health, developing technology-based solutions including smartphone applications and early warning systems.
+              Pioneering the Smart Transformation of Environmental Data into Public Health Protection. We utilize spatiotemporal data to examine the relationships between climate extremes and human health, developing technology-based solutions including smartphone applications and early warning systems.
             </motion.p>
 
             <motion.div variants={fadeInUp} className="flex flex-wrap gap-4">
@@ -223,7 +227,7 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto px-6 md:px-12 relative z-10 text-center max-w-3xl">
-          <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6">Interested in joining us?</h2>
+          <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6">Interested in joining STEP Lab?</h2>
           <p className="text-lg text-gray-300 mb-10 leading-relaxed font-light">
             We are looking for motivated students and researchers passionate about climate change, environmental health, and developing technology-based health solutions.
           </p>
