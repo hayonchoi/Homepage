@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-const logo = `${import.meta.env.BASE_URL}step-lab-logo-new-transparent.png`;
 
 const navItems = [
   { path: "/", label: "Home" },
@@ -40,12 +39,21 @@ export function Navbar() {
       data-testid="layout-navbar"
     >
       <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
-        <Link href="/" className="group flex items-center gap-3">
-          <img
-            src={logo}
-            alt="STEP LAB logo"
-            className="h-10 w-auto"
-          />
+        <Link href="/" className="group flex items-center gap-2 select-none">
+          <span className="flex items-baseline gap-0.5">
+            <span className={cn(
+              "text-2xl font-extrabold tracking-tight transition-colors",
+              isScrolled ? "text-primary" : "text-white"
+            )}>
+              STEP
+            </span>
+            <span className={cn(
+              "text-xs font-semibold tracking-widest uppercase transition-colors ml-1",
+              isScrolled ? "text-accent" : "text-accent"
+            )}>
+              Lab
+            </span>
+          </span>
         </Link>
 
         {/* Desktop Nav */}
