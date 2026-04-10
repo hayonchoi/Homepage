@@ -141,8 +141,8 @@ export default function People() {
               </div>
 
               <div className="flex flex-wrap gap-4 pt-6 border-t border-gray-100">
-                <a href="mailto:hchoi@kaist.ac.kr" className="flex items-center text-sm font-medium text-gray-500 hover:text-accent transition-colors">
-                  <Mail size={16} className="mr-2" /> hchoi@kaist.ac.kr
+                <a href="mailto:hayon.michelle@kaist.ac.kr" className="flex items-center text-sm font-medium text-gray-500 hover:text-accent transition-colors">
+                  <Mail size={16} className="mr-2" /> hayon.michelle@kaist.ac.kr
                 </a>
                 <a
                   href="https://sites.google.com/view/hchoi-lab"

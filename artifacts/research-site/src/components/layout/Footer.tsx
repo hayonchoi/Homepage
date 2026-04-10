@@ -30,8 +30,8 @@ export function Footer() {
               <li>KAIST</li>
               <li>Korea Advanced Institute of Science and Technology</li>
               <li className="pt-2">
-                <a href="mailto:hchoi@kaist.ac.kr" className="text-accent hover:underline">
-                  hchoi@kaist.ac.kr
+                <a href="mailto:hayon.michelle@kaist.ac.kr" className="text-accent hover:underline">
+                  hayon.michelle@kaist.ac.kr
                 </a>
               </li>
             </ul>

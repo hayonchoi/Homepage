@@ -68,7 +68,7 @@ export default function Contact() {
 
               <div className="mt-10 pt-6 border-t border-gray-100">
                 <a
-                  href="mailto:hchoi@kaist.ac.kr"
+                  href="mailto:hayon.michelle@kaist.ac.kr"
                   className="inline-flex items-center justify-center bg-primary hover:bg-accent text-white px-6 py-3 rounded-md font-medium transition-colors w-full sm:w-auto"
                   data-testid="btn-contact-email"
                 >
@@ -106,8 +106,8 @@ export default function Contact() {
                   <Mail size={24} className="text-accent mr-4 flex-shrink-0 mt-1" />
                   <div>
                     <h4 className="font-bold text-white mb-1">Email</h4>
-                    <a href="mailto:hchoi@kaist.ac.kr" className="text-accent hover:underline transition-colors block">
-                      hchoi@kaist.ac.kr
+                    <a href="mailto:hayon.michelle@kaist.ac.kr" className="text-accent hover:underline transition-colors block">
+                      hayon.michelle@kaist.ac.kr
                     </a>
                   </div>
                 </div>
