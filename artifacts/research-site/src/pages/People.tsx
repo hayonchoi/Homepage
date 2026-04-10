@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, GraduationCap, ExternalLink } from "lucide-react";
+import { Mail, ExternalLink, Linkedin, BookOpen, FileText, MapPin } from "lucide-react";
 const professorPhoto = `${import.meta.env.BASE_URL}professor-choi.png`;
 
 const staggerContainer = {
@@ -15,27 +15,40 @@ const fadeInUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
 };
 
-const getInitials = (name: string) => {
-  return name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
-};
+const education = [
+  { years: "2025 – present", role: "Assistant Professor", place: "Graduate School of Green Growth & Sustainability, KAIST" },
+  { years: "2023 – 2025", role: "Postdoctoral Fellow", place: "T.H. Chan School of Public Health, Harvard University" },
+  { years: "2019 – 2023", role: "Ph.D. Environmental Studies", place: "Yale University" },
+  { years: "2016 – 2018", role: "M.S. Biostatistics & Epidemiology", place: "Graduate School of Public Health, Seoul National University" },
+  { years: "2012 – 2016", role: "B.S. Education & Statistics (Double-Major)", place: "Korea University" },
+];
 
-const mastersStudents = [
+const awards = [
+  { award: "Pre-Dissertation Grants", org: "Yale Institute for Biospheric Studies", year: "2021" },
+  { award: "Student Research Fellowship", org: "Hixon Center for Urban Ecology", year: "2021" },
+  { award: "Student Research Fellowship", org: "Environmental Justice and Health Initiative", year: "2020" },
+  { award: "Poster Presentation Award", org: "The Korean Society for Preventive Medicine", year: "2018" },
+  { award: "Best Paper Competition Award", org: "The Korean Society of Epidemiology", year: "2017" },
+  { award: "Poster Presentation Award", org: "The Korean Society for Preventive Medicine", year: "2017" },
+  { award: "Oral Presentation Award", org: "The Korean Society of Health Informatics and Statistics", year: "2016" },
+];
+
+const students = [
   {
     id: "ms1",
     name: "Han Soo Bin",
     nameKo: "한수빈",
+    role: "M.S. Student",
     education: "B.S. Health Convergence & Biology (Double Major), Ewha Womans University, 2024",
     research: "Examining how climate change alters invasive species dynamics and exploring the potential implications for emerging infectious disease risks.",
     keywords: ["Climate Change", "Invasive Species", "Infectious Diseases"],
     email: "soobin13329@kaist.ac.kr"
-  }
-];
-
-const interns = [
+  },
   {
     id: "intern1",
     name: "SeungMi Kim",
     nameKo: "김승미",
+    role: "Intern Researcher",
     education: "M.S. Graduate School of Carbon Neutrality, UNIST, 2026 / B.S. Urban Earth and Environmental Engineering, UNIST, 2024",
     research: "Understanding the health impacts of air quality and climate change through machine learning and data-driven analysis.",
     keywords: ["Climate Change", "Health Impact Assessment", "Machine-Learning Application"],
@@ -45,6 +58,7 @@ const interns = [
     id: "intern2",
     name: "Jang Eung Pyo",
     nameKo: "장응표",
+    role: "Intern Researcher",
     education: "B.S. Environmental Engineering & Biological Sciences (Double Major), Keimyung University, 2026",
     research: "Urban ecology and nature–health relationships, focusing on green space, blue space, and biodiversity exposure using GIS and ecological modeling approaches.",
     keywords: ["Urban Ecology", "Nature & Health", "GIS / Remote Sensing"],
@@ -52,19 +66,18 @@ const interns = [
   }
 ];
 
-function MemberCard({ member }: { member: typeof mastersStudents[0] }) {
+function StudentCard({ member }: { member: typeof students[0] }) {
   return (
     <motion.div
       variants={fadeInUp}
       className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all group"
       data-testid={`member-${member.id}`}
     >
-      <div className="h-36 flex items-center justify-center bg-primary/5 group-hover:bg-accent/5 transition-colors">
-        <span className="font-serif text-4xl font-bold text-primary/30 group-hover:text-accent/40 transition-colors">
-          {getInitials(member.name)}
-        </span>
-      </div>
+      <div className="h-2 bg-accent/30 group-hover:bg-accent transition-colors"></div>
       <div className="p-6">
+        <div className="mb-1">
+          <span className="text-xs font-bold tracking-widest uppercase text-accent/70">{member.role}</span>
+        </div>
         <h3 className="font-serif text-xl font-bold text-primary group-hover:text-accent transition-colors">
           {member.name}
         </h3>
@@ -116,11 +129,11 @@ export default function People() {
           </p>
         </motion.div>
 
-        {/* Principal Investigator */}
+        {/* PI Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
           className="mb-20"
         >
           <h2 className="text-sm font-bold tracking-widest uppercase text-accent mb-6 flex items-center">
@@ -128,57 +141,94 @@ export default function People() {
           </h2>
 
           <div className="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100">
-            <div className="flex flex-col md:flex-row">
-              <div className="md:w-64 md:flex-shrink-0">
+            <div className="flex flex-col lg:flex-row">
+              {/* Photo */}
+              <div className="lg:w-72 flex-shrink-0">
                 <img
                   src={professorPhoto}
                   alt="Prof. Hayon Michelle Choi"
-                  className="w-full h-64 md:h-full object-cover object-top"
+                  className="w-full h-72 lg:h-full object-cover object-top"
                 />
               </div>
-            <div className="p-8 md:p-12 flex-1">
-              <h3 className="font-serif text-4xl font-bold text-primary mb-2">Hayon Michelle Choi</h3>
-              <p className="text-accent font-medium mb-6">Principal Investigator, STEP Lab, KAIST</p>
 
-              <div className="prose prose-gray max-w-none mb-8 text-gray-600 space-y-4">
-                <p>
-                  Prof. Hayon Michelle Choi leads the STEP Lab (Smart Transformation for Environmental Public-health) at KAIST. Her research aims to improve health and promote health equity by advancing our understanding of the impacts of climate change on health.
-                </p>
-                <p>
-                  The group utilizes spatiotemporal data ranging from global to individual scales to examine the relationships between climate extremes and human health. These insights are applied to develop technology-based solutions, such as smartphone applications and early warning systems.
-                </p>
-              </div>
+              {/* Info */}
+              <div className="flex-1 p-8 md:p-10">
+                <h3 className="font-serif text-3xl md:text-4xl font-bold text-primary mb-1">
+                  Hayon Michelle Choi, Ph.D.
+                </h3>
+                <p className="text-accent font-medium mb-1">Assistant Professor</p>
+                <p className="text-gray-500 text-sm mb-5">Graduate School of Green Growth &amp; Sustainability, KAIST</p>
 
-              <div className="flex flex-wrap gap-4 pt-6 border-t border-gray-100">
-                <a href="mailto:hayon.michelle@kaist.ac.kr" className="flex items-center text-sm font-medium text-gray-500 hover:text-accent transition-colors">
-                  <Mail size={16} className="mr-2" /> hayon.michelle@kaist.ac.kr
-                </a>
-                <a
-                  href="https://sites.google.com/view/hchoi-lab"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center text-sm font-medium text-gray-500 hover:text-accent transition-colors"
-                >
-                  <GraduationCap size={16} className="mr-2" /> Lab Website
-                </a>
-                <a
-                  href="https://sites.google.com/view/hchoi-lab"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center text-sm font-medium text-gray-500 hover:text-accent transition-colors"
-                >
-                  <ExternalLink size={16} className="mr-2" /> Google Scholar
-                </a>
+                <div className="flex flex-wrap gap-x-5 gap-y-2 mb-6 text-sm text-gray-500">
+                  <a href="mailto:hayon.michelle@kaist.ac.kr" className="flex items-center hover:text-accent transition-colors">
+                    <Mail size={14} className="mr-1.5" /> hayon.michelle@kaist.ac.kr
+                  </a>
+                  <a href="https://scholar.google.co.kr/citations?user=xcD-PDIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-accent transition-colors">
+                    <BookOpen size={14} className="mr-1.5" /> Google Scholar
+                  </a>
+                  <a href="https://www.linkedin.com/in/hayon-michelle-choi-aa301819a/" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-accent transition-colors">
+                    <Linkedin size={14} className="mr-1.5" /> LinkedIn
+                  </a>
+                  <a href="https://drive.google.com/file/d/17XQtqNDbXmhuq9s6HXXl6NXMhREOMbLG/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-accent transition-colors">
+                    <FileText size={14} className="mr-1.5" /> CV
+                  </a>
+                  <span className="flex items-center text-gray-400">
+                    <MapPin size={14} className="mr-1.5" /> N26-326, KAIST, 291 Daehak-ro, Yuseong, Daejeon
+                  </span>
+                </div>
+
+                <p className="text-gray-600 leading-relaxed mb-8">
+                  Hayon is an Assistant Professor at KAIST in the Graduate School of Green Growth &amp; Sustainability. Hayon received her Ph.D. in Environmental Studies at Yale University, working with{" "}
+                  <a href="https://bell-lab.yale.edu/people/michelle-bell" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Prof. Michelle L. Bell</a>.
+                  At Yale, Hayon's research focused on the disparity of climate change health impacts among different environmental and social settings. Hayon worked as a Postdoctoral Fellow with{" "}
+                  <a href="https://hsph.harvard.edu/research/weisskopf-lab/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Prof. Marc Weisskopf</a>{" "}
+                  and Prof. Stefania Papatheodorou at Harvard University, studying the association between environmental hazards and neurodevelopmental disorders of children. At KAIST, Hayon aims to expand the work mitigating the health disparities from climate change through technology and data-driven solutions.
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  {/* Education */}
+                  <div>
+                    <h4 className="text-xs font-bold tracking-widest uppercase text-primary/50 mb-4">Education &amp; Experience</h4>
+                    <ul className="space-y-3">
+                      {education.map((e, i) => (
+                        <li key={i} className="flex gap-3 text-sm">
+                          <span className="text-accent font-mono whitespace-nowrap flex-shrink-0">{e.years}</span>
+                          <span>
+                            <span className="font-semibold text-primary">{e.role}</span>
+                            <br />
+                            <span className="text-gray-500">{e.place}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Awards */}
+                  <div>
+                    <h4 className="text-xs font-bold tracking-widest uppercase text-primary/50 mb-4">Honors &amp; Awards</h4>
+                    <ul className="space-y-3">
+                      {awards.map((a, i) => (
+                        <li key={i} className="flex gap-3 text-sm">
+                          <span className="text-accent font-mono flex-shrink-0">{a.year}</span>
+                          <span>
+                            <span className="font-semibold text-primary">{a.award}</span>
+                            <br />
+                            <span className="text-gray-500">{a.org}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
-            </div>
             </div>
           </div>
         </motion.div>
 
-        {/* Master's Students */}
-        <div className="mb-20">
+        {/* Students Section */}
+        <div>
           <h2 className="text-sm font-bold tracking-widest uppercase text-accent mb-8 flex items-center">
-            <span className="w-8 h-px bg-accent mr-3"></span> Master's Student
+            <span className="w-8 h-px bg-accent mr-3"></span> Students &amp; Researchers
           </h2>
           <motion.div
             variants={staggerContainer}
@@ -187,26 +237,8 @@ export default function People() {
             viewport={{ once: true, margin: "-50px" }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
-            {mastersStudents.map(member => (
-              <MemberCard key={member.id} member={member} />
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Intern Researchers */}
-        <div className="mb-20">
-          <h2 className="text-sm font-bold tracking-widest uppercase text-accent mb-8 flex items-center">
-            <span className="w-8 h-px bg-accent mr-3"></span> Intern Researchers
-          </h2>
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {interns.map(member => (
-              <MemberCard key={member.id} member={member} />
+            {students.map(member => (
+              <StudentCard key={member.id} member={member} />
             ))}
           </motion.div>
         </div>
