@@ -59,3 +59,21 @@ id = "NvdJkoncU33VoPTAor8Fv"
 uri = "file://attached_assets/stock_images/climate_earth_from_space.jpg"
 type = "image"
 title = "aerial view of earth from space showing continents with blue atmosphere, climate science, no text"
+
+[[outputs]]
+id = "rhSueJXjpYPiSVEsr3tZ7"
+uri = "file://attached_assets/stock_images/climate_heatwave_city_1.jpg"
+type = "image"
+title = "climate change heatwave city temperature extreme weather environmental health research"
+
+[[outputs]]
+id = "38arjZi55qk2O9oMTyqwl"
+uri = "file://attached_assets/stock_images/climate_heatwave_city_2.jpg"
+type = "image"
+title = "climate change heatwave city temperature extreme weather environmental health research"
+
+[[outputs]]
+id = "ZGB5DfSLiA1SMjs2GS2YM"
+uri = "file://attached_assets/stock_images/climate_heatwave_city_3.jpg"
+type = "image"
+title = "climate change heatwave city temperature extreme weather environmental health research"
