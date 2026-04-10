@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-const logo = `${import.meta.env.BASE_URL}step-lab-logo-transparent.png`;
+const logo = `${import.meta.env.BASE_URL}step-lab-logo-new-transparent.png`;
 
 const navItems = [
   { path: "/", label: "Home" },

@@ -48,3 +48,9 @@ id = "wk0GOmsnbgyxwXYraF7d5"
 uri = "file://artifacts/research-site/public/research-technology.png"
 type = "image"
 title = "health technology solutions"
+
+[[generated]]
+id = "4l5O6cRQaORgt1xK0l_GK"
+uri = "file://artifacts/research-site/public/hero-bg-new.png"
+type = "image"
+title = "environmental health hero background"

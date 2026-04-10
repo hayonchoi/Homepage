@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, ChevronRight, FileText, Users, Globe } from "lucide-react";
-const heroBg = `${import.meta.env.BASE_URL}hero-bg.png`;
-const logo = `${import.meta.env.BASE_URL}step-lab-logo-transparent.png`;
+const heroBg = `${import.meta.env.BASE_URL}hero-bg-new.png`;
+const logo = `${import.meta.env.BASE_URL}step-lab-logo-new-transparent.png`;
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -40,15 +40,20 @@ export default function Home() {
             variants={staggerContainer}
             className="max-w-xl"
           >
-            <motion.div variants={fadeInUp} className="mb-6">
-              <img src={logo} alt="STEP LAB" className="h-20 w-auto" />
+            <motion.div variants={fadeInUp} className="mb-5">
+              <img src={logo} alt="STEP LAB" className="h-24 w-auto" />
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="mb-8">
+            <motion.div variants={fadeInUp} className="mb-3">
               <span className="inline-block py-1 px-3 border border-accent/50 bg-accent/10 text-accent rounded-full text-xs font-medium tracking-widest uppercase backdrop-blur-sm">
                 KAIST
               </span>
             </motion.div>
+
+            <motion.h1 variants={fadeInUp} className="font-serif text-2xl md:text-3xl font-semibold text-white mb-8 leading-snug drop-shadow-lg">
+              Smart Transformation for <br className="hidden md:block" />
+              <span className="text-accent">Environmental Public-health</span>
+            </motion.h1>
 
             <motion.div variants={fadeInUp} className="flex flex-wrap gap-4">
               <Link
