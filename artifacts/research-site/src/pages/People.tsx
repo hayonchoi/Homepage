@@ -20,8 +20,6 @@ const education = [
   { years: "2025 – present", role: "Assistant Professor", place: "Graduate School of Green Growth & Sustainability, KAIST" },
   { years: "2023 – 2025", role: "Postdoctoral Fellow", place: "T.H. Chan School of Public Health, Harvard University" },
   { years: "2019 – 2023", role: "Ph.D. Environmental Studies", place: "Yale University" },
-  { years: "2016 – 2018", role: "M.S. Biostatistics & Epidemiology", place: "Graduate School of Public Health, Seoul National University" },
-  { years: "2012 – 2016", role: "B.S. Education & Statistics (Double-Major)", place: "Korea University" },
 ];
 
 const awards = [
