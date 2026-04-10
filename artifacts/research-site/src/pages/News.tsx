@@ -4,7 +4,7 @@ import { Calendar, ExternalLink } from "lucide-react";
 const newsItems = [
   {
     id: 1,
-    date: "Mar 2025",
+    date: "Jun 2025",
     title: "STEP Lab officially launched at KAIST",
     category: "Lab News",
     content: "The STEP Lab (Smart Transformation for Environmental Public-health) has officially opened at the Graduate School of Green Growth & Sustainability, KAIST. Prof. Hayon Michelle Choi joins KAIST as Assistant Professor, bringing her expertise in climate change, environmental epidemiology, and public health.",
@@ -12,7 +12,7 @@ const newsItems = [
   },
   {
     id: 2,
-    date: "Mar 2025",
+    date: "Sep 2025",
     title: "Han Soo Bin joins STEP Lab as M.S. Student",
     category: "Lab News",
     content: "We welcome Han Soo Bin (한수빈) as our first M.S. student. Soo Bin received her B.S. in Health Convergence & Biology (Double Major) from Ewha Womans University (2024). Her research will focus on climate change, invasive species dynamics, and emerging infectious disease risks.",
@@ -20,7 +20,7 @@ const newsItems = [
   },
   {
     id: 3,
-    date: "Mar 2025",
+    date: "Feb 2026",
     title: "SeungMi Kim and Jang Eung Pyo join as Intern Researchers",
     category: "Lab News",
     content: "We are excited to welcome two new intern researchers: SeungMi Kim (김승미) from UNIST and Jang Eung Pyo (장응표) from Keimyung University. Their research will span air quality health impacts, machine learning applications, and urban ecology.",
@@ -28,7 +28,7 @@ const newsItems = [
   },
   {
     id: 4,
-    date: "2026",
+    date: "Mar 2026",
     title: "New paper: Perinatal air pollution exposure and autism spectrum disorder",
     category: "Publication",
     content: "Our paper 'Perinatal exposure to gaseous pollutants and autism spectrum disorder in children: A nested case-control study in the Nurses' Health Study II cohort' has been published in Environmental Science and Pollution Research (2026). The study examines the relationship between gaseous pollutant exposure during the perinatal period and autism risk.",
