@@ -99,6 +99,86 @@ export default function Home() {
         </div>
       </section>
 
+      {/* STEP Acronym Section */}
+      <section className="py-24 bg-primary text-white overflow-hidden">
+        <div className="container mx-auto px-6 md:px-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-14"
+          >
+            <p className="text-xs font-bold tracking-widest uppercase text-accent/70 mb-3">About the name</p>
+            <h2 className="font-serif text-4xl md:text-5xl font-bold text-white leading-tight">
+              What is <span className="text-accent">STEP</span>?
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10 mb-16">
+            {[
+              {
+                letter: "S",
+                word: "Smart",
+                desc: "데이터 속에서 의미를 찾고",
+                descEn: "Finding meaning within data"
+              },
+              {
+                letter: "T",
+                word: "Transformation",
+                desc: "그 결과가 사회에 실제로 활용될 수 있는 지식으로의 전환",
+                descEn: "Translating findings into knowledge that society can truly use"
+              },
+              {
+                letter: "E",
+                word: "Environmental",
+                desc: "환경과",
+                descEn: "The environment, and"
+              },
+              {
+                letter: "P",
+                word: "Public-health",
+                desc: "더 많은 사람이 더 건강한 삶을 누릴 수 있도록",
+                descEn: "So that more people can live healthier lives"
+              },
+            ].map(({ letter, word, desc, descEn }, i) => (
+              <motion.div
+                key={letter}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="flex gap-6 items-start"
+              >
+                <span className="text-6xl font-extrabold text-accent/30 leading-none select-none">{letter}</span>
+                <div className="pt-1">
+                  <p className="text-lg font-bold text-accent mb-1">{word}</p>
+                  <p className="text-white/90 font-medium leading-snug">{desc}</p>
+                  <p className="text-white/40 text-sm mt-1 italic">{descEn}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="border-t border-white/10 pt-10 max-w-2xl"
+          >
+            <p className="text-white/50 text-xs font-bold tracking-widest uppercase mb-3">STEP</p>
+            <p className="text-white text-lg md:text-xl leading-relaxed font-light">
+              발걸음이 아닌, 환경이 보내는 신호에서 사람을 지키는{" "}
+              <span className="text-accent font-medium">과학으로의 방향</span>
+            </p>
+            <p className="text-white/40 text-sm mt-2 italic">
+              Not just a step forward — a direction toward science that protects people from the signals the environment sends.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Research Areas Preview */}
       <section className="py-24 bg-gray-50">
         <div className="container mx-auto px-6 md:px-12">
