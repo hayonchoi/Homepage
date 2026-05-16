@@ -71,9 +71,30 @@ export default function Research() {
           className="max-w-3xl mb-16"
         >
           <h1 className="font-serif text-5xl md:text-6xl font-bold text-primary mb-6">Research</h1>
-          <p className="text-xl text-gray-600 leading-relaxed">
+          <p className="text-xl text-gray-600 leading-relaxed mb-10">
             Our research group's goal is to improve health and promote health equity, and advance our understanding of the impacts of climate change on health. We utilize spatiotemporal data ranging from global to individual scales to examine the relationships between climate extremes and human health.
           </p>
+
+          {/* STEP Acronym */}
+          <div className="rounded-2xl border border-accent/20 bg-accent/5 px-8 py-7">
+            <p className="text-xs font-bold tracking-widest uppercase text-accent/60 mb-4">About the name</p>
+            <div className="flex flex-wrap gap-x-0 gap-y-3">
+              {[
+                { letter: "S", word: "Smart", desc: "data-driven, technology-enabled approaches" },
+                { letter: "T", word: "Transformation", desc: "translating research into actionable public health solutions" },
+                { letter: "E", word: "Environmental", desc: "climate, greenspace, air quality, and built environment" },
+                { letter: "P", word: "Public-health", desc: "equity-focused outcomes for communities and populations" },
+              ].map(({ letter, word, desc }) => (
+                <div key={letter} className="flex items-start gap-3 w-full sm:w-auto sm:flex-1 min-w-[220px]">
+                  <span className="text-3xl font-extrabold text-accent leading-none w-8 flex-shrink-0">{letter}</span>
+                  <div>
+                    <span className="font-bold text-primary text-base">{word}</span>
+                    <p className="text-xs text-gray-500 mt-0.5 leading-snug">{desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </motion.div>
 
         <motion.div
