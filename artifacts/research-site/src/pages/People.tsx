@@ -38,7 +38,7 @@ const BASE = import.meta.env.BASE_URL;
 const students = [
   {
     id: "ms1",
-    name: "Han Soo Bin",
+    name: "Soobin Han",
     nameKo: "한수빈",
     role: "M.S. Student",
     education: "B.S. Health Convergence & Biology (Double Major), Ewha Womans University, 2024",
@@ -60,7 +60,7 @@ const students = [
   },
   {
     id: "intern2",
-    name: "Jang Eung Pyo",
+    name: "EungPyo Jang",
     nameKo: "장응표",
     role: "Intern Researcher",
     education: "B.S. Environmental Engineering & Biological Sciences (Double Major), Keimyung University, 2026",
@@ -79,7 +79,7 @@ function StudentCard({ member }: { member: typeof students[0] }) {
       data-testid={`member-${member.id}`}
     >
       {/* Photo — left side */}
-      <div className="w-36 h-36 flex-shrink-0 overflow-hidden bg-gray-100">
+      <div className="w-36 flex-shrink-0 overflow-hidden bg-gray-100 self-stretch">
         <img
           src={member.photo}
           alt={member.name}
