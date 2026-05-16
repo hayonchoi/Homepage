@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, ChevronRight, FileText, Users, Globe } from "lucide-react";
-const heroBg = `${import.meta.env.BASE_URL}hero-bg-new.png`;
+const heroBg = `${import.meta.env.BASE_URL}hero-bg-green-city.png`;
 const logo = `${import.meta.env.BASE_URL}step-lab-logo-new-transparent.png`;
 
 const fadeInUp = {

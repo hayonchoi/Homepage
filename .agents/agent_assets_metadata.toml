@@ -54,6 +54,12 @@ uri = "file://artifacts/research-site/public/hero-bg-new.png"
 type = "image"
 title = "environmental health hero background"
 
+[[generated]]
+id = "i9uzIvZIbRmYntBsERH0c"
+uri = "file://artifacts/research-site/public/hero-bg-green-city.png"
+type = "image"
+title = "green campus aerial hero"
+
 [[outputs]]
 id = "NvdJkoncU33VoPTAor8Fv"
 uri = "file://attached_assets/stock_images/climate_earth_from_space.jpg"
