@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { ArrowRight, ChevronRight, FileText, Users, Globe } from "lucide-react";
 const heroBg = `${import.meta.env.BASE_URL}hero-bg-green-city.png`;
 const logo = `${import.meta.env.BASE_URL}step-lab-logo-new-transparent.png`;
+const BASE = import.meta.env.BASE_URL;
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -115,46 +116,60 @@ export default function Home() {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {[
               {
                 letter: "S",
                 word: "Smart",
                 desc: "데이터 속에서 의미를 찾고",
-                descEn: "Finding meaning within data"
+                descEn: "Finding meaning within data",
+                img: `${BASE}research-technology.png`
               },
               {
                 letter: "T",
                 word: "Transformation",
                 desc: "그 결과가 사회에 실제로 활용될 수 있는 지식으로의 전환",
-                descEn: "Translating findings into knowledge that society can truly use"
+                descEn: "Translating findings into knowledge that society can truly use",
+                img: `${BASE}research-vision.png`
               },
               {
                 letter: "E",
                 word: "Environmental",
                 desc: "환경과",
-                descEn: "The environment, and"
+                descEn: "The environment, and",
+                img: `${BASE}research-greenspace.png`
               },
               {
                 letter: "P",
                 word: "Public-health",
                 desc: "더 많은 사람이 더 건강한 삶을 누릴 수 있도록",
-                descEn: "So that more people can live healthier lives"
+                descEn: "So that more people can live healthier lives",
+                img: `${BASE}research-climate-health.jpg`
               },
-            ].map(({ letter, word, desc, descEn }, i) => (
+            ].map(({ letter, word, desc, descEn, img }, i) => (
               <motion.div
                 key={letter}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="flex gap-6 items-start"
+                transition={{ duration: 0.5, delay: i * 0.12 }}
+                className="rounded-xl overflow-hidden bg-white/5 border border-white/10 hover:border-accent/40 transition-colors group"
               >
-                <span className="text-6xl font-extrabold text-accent/30 leading-none select-none">{letter}</span>
-                <div className="pt-1">
-                  <p className="text-lg font-bold text-accent mb-1">{word}</p>
-                  <p className="text-white/90 font-medium leading-snug">{desc}</p>
-                  <p className="text-white/40 text-sm mt-1 italic">{descEn}</p>
+                {/* Image */}
+                <div className="relative h-44 overflow-hidden">
+                  <img
+                    src={img}
+                    alt={word}
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
+                  <span className="absolute top-3 left-4 text-5xl font-extrabold text-white/20 leading-none select-none">{letter}</span>
+                </div>
+                {/* Text */}
+                <div className="p-5">
+                  <p className="text-base font-bold text-accent mb-2">{word}</p>
+                  <p className="text-white/80 text-sm leading-snug mb-1">{desc}</p>
+                  <p className="text-white/35 text-xs italic">{descEn}</p>
                 </div>
               </motion.div>
             ))}

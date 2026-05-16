@@ -173,71 +173,84 @@ export default function People() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.35 }}
             >
-              <div className="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100">
-                <div className="flex flex-col lg:flex-row">
-                  {/* Photo */}
-                  <div className="lg:w-56 flex-shrink-0">
+              <div className="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
+                {/* Banner */}
+                <div className="relative flex flex-col md:flex-row bg-gradient-to-r from-primary via-primary/90 to-teal-600 min-h-[320px]">
+                  {/* Left — text content */}
+                  <div className="flex-1 p-10 md:p-12 flex flex-col justify-center z-10">
+                    <p className="text-accent text-xs font-bold tracking-widest uppercase mb-4">Principal Investigator</p>
+                    <h3 className="font-serif text-3xl md:text-4xl font-bold text-white leading-tight mb-3">
+                      Hayon Michelle Choi,<br />Ph.D.
+                    </h3>
+                    <p className="text-white/70 text-sm mb-6">
+                      Assistant Professor<br />
+                      Graduate School of Green Growth &amp; Sustainability, KAIST
+                    </p>
+                    <div className="flex flex-wrap gap-3 text-sm">
+                      <a href="mailto:hayon.michelle@kaist.ac.kr" className="flex items-center gap-1.5 text-white/60 hover:text-accent transition-colors">
+                        <Mail size={13} /> hayon.michelle@kaist.ac.kr
+                      </a>
+                    </div>
+                    <div className="flex flex-wrap gap-3 mt-4">
+                      <a href="https://scholar.google.co.kr/citations?user=xcD-PDIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"
+                        className="px-4 py-1.5 rounded-full border border-white/30 text-white/80 text-xs hover:bg-white/10 transition-colors flex items-center gap-1.5">
+                        <BookOpen size={12} /> Google Scholar
+                      </a>
+                      <a href="https://www.linkedin.com/in/hayon-michelle-choi-aa301819a/" target="_blank" rel="noopener noreferrer"
+                        className="px-4 py-1.5 rounded-full border border-white/30 text-white/80 text-xs hover:bg-white/10 transition-colors flex items-center gap-1.5">
+                        <Linkedin size={12} /> LinkedIn
+                      </a>
+                      <a href="https://drive.google.com/file/d/17XQtqNDbXmhuq9s6HXXl6NXMhREOMbLG/view?usp=sharing" target="_blank" rel="noopener noreferrer"
+                        className="px-4 py-1.5 rounded-full border border-white/30 text-white/80 text-xs hover:bg-white/10 transition-colors flex items-center gap-1.5">
+                        <FileText size={12} /> CV
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Right — photo */}
+                  <div className="md:w-72 flex-shrink-0 relative overflow-hidden">
                     <img
                       src={professorPhoto}
                       alt="Prof. Hayon Michelle Choi"
-                      className="w-full h-[26rem] lg:h-full object-cover object-top"
+                      className="w-full h-72 md:h-full object-cover object-top"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-r from-primary/60 via-transparent to-transparent md:bg-gradient-to-l" />
+                  </div>
+                </div>
+
+                {/* Details below banner */}
+                <div className="bg-white p-8 md:p-10">
+                  <p className="text-gray-600 leading-relaxed mb-8">
+                    Hayon is an Assistant Professor at KAIST in the Graduate School of Green Growth &amp; Sustainability. Hayon received her Ph.D. in Environmental Studies at Yale University, working with{" "}
+                    <a href="https://bell-lab.yale.edu/people/michelle-bell" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Prof. Michelle L. Bell</a>.
+                    At Yale, Hayon's research focused on the disparity of climate change health impacts among different environmental and social settings. Hayon worked as a Postdoctoral Fellow with{" "}
+                    <a href="https://hsph.harvard.edu/research/weisskopf-lab/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Prof. Marc Weisskopf</a>{" "}
+                    and Prof. Stefania Papatheodorou at Harvard University, studying the association between environmental hazards and neurodevelopmental disorders of children. At KAIST, Hayon aims to expand the work mitigating the health disparities from climate change through technology and data-driven solutions.
+                  </p>
+
+                  <div className="flex flex-wrap gap-x-5 gap-y-2 mb-8 text-sm text-gray-400 border-b border-gray-100 pb-8">
+                    <span className="flex items-center gap-1.5">
+                      <MapPin size={13} /> N26-326, KAIST, 291 Daehak-ro, Yuseong, Daejeon
+                    </span>
                   </div>
 
-                  {/* Info */}
-                  <div className="flex-1 p-8 md:p-10">
-                    <h3 className="font-serif text-3xl md:text-4xl font-bold text-primary mb-1">
-                      Hayon Michelle Choi, Ph.D.
-                    </h3>
-                    <p className="text-accent font-medium mb-1">Assistant Professor</p>
-                    <p className="text-gray-500 text-sm mb-5">Graduate School of Green Growth &amp; Sustainability, KAIST</p>
-
-                    <div className="flex flex-wrap gap-x-5 gap-y-2 mb-6 text-sm text-gray-500">
-                      <a href="mailto:hayon.michelle@kaist.ac.kr" className="flex items-center hover:text-accent transition-colors">
-                        <Mail size={14} className="mr-1.5" /> hayon.michelle@kaist.ac.kr
-                      </a>
-                      <a href="https://scholar.google.co.kr/citations?user=xcD-PDIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-accent transition-colors">
-                        <BookOpen size={14} className="mr-1.5" /> Google Scholar
-                      </a>
-                      <a href="https://www.linkedin.com/in/hayon-michelle-choi-aa301819a/" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-accent transition-colors">
-                        <Linkedin size={14} className="mr-1.5" /> LinkedIn
-                      </a>
-                      <a href="https://drive.google.com/file/d/17XQtqNDbXmhuq9s6HXXl6NXMhREOMbLG/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-accent transition-colors">
-                        <FileText size={14} className="mr-1.5" /> CV
-                      </a>
-                      <span className="flex items-center text-gray-400">
-                        <MapPin size={14} className="mr-1.5" /> N26-326, KAIST, 291 Daehak-ro, Yuseong, Daejeon
-                      </span>
-                    </div>
-
-                    <p className="text-gray-600 leading-relaxed mb-8">
-                      Hayon is an Assistant Professor at KAIST in the Graduate School of Green Growth &amp; Sustainability. Hayon received her Ph.D. in Environmental Studies at Yale University, working with{" "}
-                      <a href="https://bell-lab.yale.edu/people/michelle-bell" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Prof. Michelle L. Bell</a>.
-                      At Yale, Hayon's research focused on the disparity of climate change health impacts among different environmental and social settings. Hayon worked as a Postdoctoral Fellow with{" "}
-                      <a href="https://hsph.harvard.edu/research/weisskopf-lab/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Prof. Marc Weisskopf</a>{" "}
-                      and Prof. Stefania Papatheodorou at Harvard University, studying the association between environmental hazards and neurodevelopmental disorders of children. At KAIST, Hayon aims to expand the work mitigating the health disparities from climate change through technology and data-driven solutions.
-                    </p>
-
-                    <div>
-                      <h4 className="text-xs font-bold tracking-widest uppercase text-primary/50 mb-4">Education &amp; Experience</h4>
-                      <ul className="space-y-3">
-                        {education.map((e, i) => (
-                          <li key={i} className="flex gap-3 text-sm">
-                            {e.years ? (
-                              <span className="text-accent font-mono whitespace-nowrap flex-shrink-0">{e.years}</span>
-                            ) : (
-                              <span className="w-[5.5rem] flex-shrink-0" />
-                            )}
-                            <span>
-                              <span className="font-semibold text-primary">{e.role}</span>
-                              <br />
-                              <span className="text-gray-500">{e.place}</span>
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
+                  <h4 className="text-xs font-bold tracking-widest uppercase text-primary/50 mb-4">Education &amp; Experience</h4>
+                  <ul className="space-y-3">
+                    {education.map((e, i) => (
+                      <li key={i} className="flex gap-3 text-sm">
+                        {e.years ? (
+                          <span className="text-accent font-mono whitespace-nowrap flex-shrink-0">{e.years}</span>
+                        ) : (
+                          <span className="w-[5.5rem] flex-shrink-0" />
+                        )}
+                        <span>
+                          <span className="font-semibold text-primary">{e.role}</span>
+                          <br />
+                          <span className="text-gray-500">{e.place}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </motion.div>
