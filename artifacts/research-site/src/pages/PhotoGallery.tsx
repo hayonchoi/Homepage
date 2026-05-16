@@ -10,24 +10,6 @@ const sections = [
       { src: `${import.meta.env.BASE_URL}gallery/lab-life-cherry.jpg`, caption: "2026.03.26. 카이스트 벚꽃 구경 완료! 첫 단체 사진" },
     ],
   },
-  {
-    title: "Conferences & Presentations",
-    description: "STEP Lab members sharing research at academic conferences.",
-    photos: [
-      { src: `${import.meta.env.BASE_URL}gallery/conf-1.jpg`, caption: "Conference presentation" },
-      { src: `${import.meta.env.BASE_URL}gallery/conf-2.jpg`, caption: "Poster session" },
-      { src: `${import.meta.env.BASE_URL}gallery/conf-3.jpg`, caption: "Networking at conference" },
-    ],
-  },
-  {
-    title: "Lab Events",
-    description: "Celebrations, outings, and special moments with the team.",
-    photos: [
-      { src: `${import.meta.env.BASE_URL}gallery/event-1.jpg`, caption: "Lab dinner" },
-      { src: `${import.meta.env.BASE_URL}gallery/event-2.jpg`, caption: "Team outing" },
-      { src: `${import.meta.env.BASE_URL}gallery/event-3.jpg`, caption: "Lab celebration" },
-    ],
-  },
 ];
 
 const allPhotos = sections.flatMap((s) => s.photos.map((p) => ({ ...p, section: s.title })));
