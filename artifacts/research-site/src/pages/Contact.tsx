@@ -114,22 +114,6 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-gray-200 p-8">
-              <h3 className="font-serif text-xl font-bold text-primary mb-4">About the Lab</h3>
-              <p className="text-gray-600 leading-relaxed text-sm">
-                The Choi Research Group is part of the Gillings School of Global Public Health at the University of North Carolina at Chapel Hill. Our work spans multiple disciplines including epidemiology, environmental health, data science, and geospatial analysis.
-              </p>
-              <div className="mt-6">
-                <a
-                  href="https://sites.google.com/view/hchoi-lab"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-accent font-medium hover:text-primary transition-colors text-sm"
-                >
-                  Visit the original lab page
-                </a>
-              </div>
-            </div>
           </motion.div>
         </div>
       </div>
