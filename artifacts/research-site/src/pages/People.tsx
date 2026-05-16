@@ -79,11 +79,11 @@ function StudentCard({ member }: { member: typeof students[0] }) {
       data-testid={`member-${member.id}`}
     >
       {/* Photo — left side */}
-      <div className="w-36 flex-shrink-0 overflow-hidden bg-gray-100">
+      <div className="w-36 h-36 flex-shrink-0 overflow-hidden bg-gray-100">
         <img
           src={member.photo}
           alt={member.name}
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-top"
         />
       </div>
       {/* Info — right side */}
