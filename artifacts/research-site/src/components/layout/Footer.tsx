@@ -40,9 +40,6 @@ export function Footer() {
 
         <div className="mt-16 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center text-xs text-primary-foreground/50">
           <p>© {new Date().getFullYear()} STEP Lab, KAIST. All rights reserved.</p>
-          <div className="mt-4 md:mt-0 space-x-6">
-            <a href="https://sites.google.com/view/hchoi-lab" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Google Sites</a>
-          </div>
         </div>
       </div>
     </footer>
