@@ -51,7 +51,7 @@ const students = [
     id: "intern1",
     name: "SeungMi Kim",
     nameKo: "김승미",
-    role: "Intern Researcher",
+    role: "Ph.D Student",
     education: "M.S. Graduate School of Carbon Neutrality, UNIST, 2026 / B.S. Urban Earth and Environmental Engineering, UNIST, 2024",
     research: "Understanding the health impacts of air quality and climate change through machine learning and data-driven analysis.",
     keywords: ["Climate Change", "Health Impact Assessment", "Machine-Learning Application"],
