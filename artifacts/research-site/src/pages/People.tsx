@@ -37,6 +37,28 @@ const awards = [
 const BASE = import.meta.env.BASE_URL;
 const students = [
   {
+    id: "phd1",
+    name: "SeungMi Kim",
+    nameKo: "김승미",
+    role: "Ph.D. student",
+    education: "M.S. Graduate School of Carbon Neutrality, UNIST, 2026 / B.S. Urban Earth and Environmental Engineering, UNIST, 2024",
+    research: "Understanding the health impacts of air quality and climate change through machine learning and data-driven analysis.",
+    keywords: ["Climate Change", "Health Impact Assessment", "Machine-Learning Application"],
+    email: "sngmi510@gmail.com",
+    photo: `${BASE}student-kimseungmi.png`
+  },
+  {
+    id: "phd2",
+    name: "Jeong Hyeonju",
+    nameKo: "정현주",
+    role: "Ph.D. student",
+    education: "",
+    research: "",
+    keywords: ["Environmental health", "Sustainable growth", "Climate impact"],
+    email: "hjjeong@kaist.ac.kr",
+    photo: `${BASE}student-jeong-hyeonju.jpg`
+  },
+  {
     id: "ms1",
     name: "Soobin Han",
     nameKo: "한수빈",
@@ -48,18 +70,18 @@ const students = [
     photo: `${BASE}student-hansubin.png`
   },
   {
-    id: "intern1",
-    name: "SeungMi Kim",
-    nameKo: "김승미",
-    role: "Ph.D. student",
-    education: "M.S. Graduate School of Carbon Neutrality, UNIST, 2026 / B.S. Urban Earth and Environmental Engineering, UNIST, 2024",
-    research: "Understanding the health impacts of air quality and climate change through machine learning and data-driven analysis.",
-    keywords: ["Climate Change", "Health Impact Assessment", "Machine-Learning Application"],
-    email: "sngmi510@gmail.com",
-    photo: `${BASE}student-kimseungmi.png`
+    id: "ms2",
+    name: "Kim Taeyoung",
+    nameKo: "김태영",
+    role: "M.S. Student",
+    education: "",
+    research: "",
+    keywords: ["Environmental Health", "Data-driven Platform", "GIS / ML"],
+    email: "taeyoung_kim@kaist.ac.kr",
+    photo: `${BASE}student-kim-taeyoung.png`
   },
   {
-    id: "intern2",
+    id: "intern1",
     name: "EungPyo Jang",
     nameKo: "장응표",
     role: "Intern Researcher",
@@ -68,10 +90,27 @@ const students = [
     keywords: ["Urban Ecology", "Nature & Health", "GIS / Remote Sensing"],
     email: "yes_explorer@naver.com",
     photo: `${BASE}student-jangeungpyo.png`
+  },
+  {
+    id: "intern2",
+    name: "Seongyun Ku",
+    nameKo: "구성윤",
+    role: "Intern Researcher",
+    education: "",
+    research: "",
+    keywords: ["Healthy Buildings", "Cyber-Physical Systems", "Multimodal Sensing"],
+    email: "seongyun.ku@stonybrook.edu",
+    photo: `${BASE}student-ku-seongyun.jpg`
   }
 ];
 
-function StudentCard({ member }: { member: typeof students[0] }) {
+const studentGroups = [
+  { title: "Ph.D. Students", members: students.filter(member => member.role === "Ph.D. student") },
+  { title: "M.S. Students", members: students.filter(member => member.role === "M.S. Student") },
+  { title: "Interns", members: students.filter(member => member.role === "Intern Researcher") }
+];
+
+function StudentCard({ member }: { member: (typeof students)[number] }) {
   return (
     <motion.div
       variants={fadeInUp}
@@ -264,16 +303,21 @@ export default function People() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.35 }}
             >
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                animate="visible"
-                className="grid grid-cols-2 md:grid-cols-3 gap-6"
-              >
-                {students.map(member => (
-                  <StudentCard key={member.id} member={member} />
-                ))}
-              </motion.div>
+              {studentGroups.map(group => (
+                <section key={group.title} className="mb-14 last:mb-0">
+                  <h2 className="font-serif text-3xl font-bold text-primary mb-6">{group.title}</h2>
+                  <motion.div
+                    variants={staggerContainer}
+                    initial="hidden"
+                    animate="visible"
+                    className="grid grid-cols-2 md:grid-cols-3 gap-6"
+                  >
+                    {group.members.map(member => (
+                      <StudentCard key={member.id} member={member} />
+                    ))}
+                  </motion.div>
+                </section>
+              ))}
             </motion.div>
           )}
         </AnimatePresence>
