@@ -3,6 +3,14 @@ import { Calendar, ExternalLink } from "lucide-react";
 
 const newsItems = [
   {
+    id: 5,
+    date: "Aug 2026",
+    title: "New Ph.D., M.S., and intern researchers join STEP Lab",
+    category: "Lab News",
+    content: "We are pleased to welcome four new members to STEP Lab: SeungMi Kim (김승미) and Jeong Hyeonju (정현주) as Ph.D. students, Kim Taeyoung (김태영) as an M.S. student, and Seongyun Ku (구성윤) as an intern researcher. Their research interests span environmental health, climate impact, sustainable growth, healthy buildings, cyber-physical systems, multimodal sensing, and data-driven approaches.",
+    link: ""
+  },
+  {
     id: 4,
     date: "Mar 2026",
     title: "New paper: Perinatal air pollution exposure and autism spectrum disorder",
