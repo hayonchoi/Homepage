@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Calendar, ExternalLink } from "lucide-react";
 
-type NewsItem = {
+export type NewsItem = {
   id: number;
   date: string;
   title: string;
@@ -11,7 +11,7 @@ type NewsItem = {
   images?: string[]; // public/news 폴더에 올린 사진 파일 이름들 (선택)
 };
 
-const newsItems: NewsItem[] = [
+export const newsItems: NewsItem[] = [
   {
     id: 5,
     date: "Aug 2026",

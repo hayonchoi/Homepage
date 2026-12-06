@@ -1,6 +1,15 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { newsItems } from "@/pages/News";
+
+// 뉴스(News.tsx)에 images 를 넣은 항목은 여기 "News & Awards" 에 자동으로 함께 나옵니다.
+const newsPhotos = newsItems.flatMap((item) =>
+  (item.images ?? []).map((file) => ({
+    src: `${import.meta.env.BASE_URL}news/${file}`,
+    caption: `${item.date} · ${item.title}`,
+  })),
+);
 
 const sections = [
   {
@@ -10,7 +19,12 @@ const sections = [
       { src: `${import.meta.env.BASE_URL}gallery/lab-life-cherry.jpg`, caption: "2026.03.26. 카이스트 벚꽃 구경 완료! 첫 단체 사진" },
     ],
   },
-];
+  {
+    title: "News & Awards",
+    description: "Photos from lab news, awards, and conferences.",
+    photos: newsPhotos,
+  },
+].filter((s) => s.photos.length > 0);
 
 const allPhotos = sections.flatMap((s) => s.photos.map((p) => ({ ...p, section: s.title })));
 
