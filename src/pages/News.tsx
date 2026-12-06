@@ -1,7 +1,17 @@
 import { motion } from "framer-motion";
 import { Calendar, ExternalLink } from "lucide-react";
 
-const newsItems = [
+type NewsItem = {
+  id: number;
+  date: string;
+  title: string;
+  category: string;
+  content: string;
+  link: string;
+  images?: string[]; // public/news 폴더에 올린 사진 파일 이름들 (선택)
+};
+
+const newsItems: NewsItem[] = [
   {
     id: 5,
     date: "Aug 2026",
@@ -114,6 +124,20 @@ export default function News() {
                   <p className="text-gray-600 leading-relaxed text-sm">
                     {item.content}
                   </p>
+                  {item.images && item.images.length > 0 && (
+                    <div className={`mt-5 grid gap-3 ${item.images.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                      {item.images.map((src) => (
+                        <a key={src} href={`${import.meta.env.BASE_URL}news/${src}`} target="_blank" rel="noopener noreferrer">
+                          <img
+                            src={`${import.meta.env.BASE_URL}news/${src}`}
+                            alt={item.title}
+                            loading="lazy"
+                            className="w-full aspect-[4/3] object-cover rounded-lg border border-gray-200"
+                          />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                   {item.link && (
                     <a
                       href={item.link}
