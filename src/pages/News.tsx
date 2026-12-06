@@ -13,6 +13,24 @@ export type NewsItem = {
 
 export const newsItems: NewsItem[] = [
   {
+    id: 7,
+    date: "Nov 12, 2026",
+    title: "Jeong Hyeonju receives Best Poster Presentation Award at KSEH 2026 Fall Conference",
+    category: "Award",
+    content: "Congratulations to Ph.D. student Jeong Hyeonju (정현주), who received the Elsevier Certificate of Best Environmental Health Presentation Award for her poster presentation at the 2026 Fall Conference of the Korean Society of Environmental Health (KSEH), held in Gangneung, November 11–13, 2026.",
+    link: "",
+    images: ["ksehealth-2026-award-1.webp", "ksehealth-2026-award-2.webp"]
+  },
+  {
+    id: 6,
+    date: "Oct 2026",
+    title: "Research exchange visit to Yale and Harvard",
+    category: "Lab News",
+    content: "In mid-October 2026, Prof. Hayon Michelle Choi, Ph.D. student SeungMi Kim (김승미), and M.S. student Kim Taeyoung (김태영) visited the Yale School of the Environment and the Harvard T.H. Chan School of Public Health for a research exchange. The team presented ongoing STEP Lab research on climate, temperature, and health, and discussed future collaborations with researchers at both institutions.",
+    link: "",
+    images: ["us-visit-2026-yale-talk.webp", "us-visit-2026-yale-seminar.webp", "us-visit-2026-yale-room.webp", "us-visit-2026-harvard.webp"]
+  },
+  {
     id: 5,
     date: "Aug 2026",
     title: "New Ph.D., M.S., and intern researchers join STEP Lab",
