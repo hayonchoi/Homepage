@@ -52,5 +52,7 @@ public/           이미지·로고 등 파일 (CNAME = 도메인 설정, 지우
 .github/workflows/deploy.yml   자동 배포 설정
 ```
 
-- 호스팅: GitHub Pages (무료) · 도메인: Name.com 에서 구매 (`hayonlab.com`, 2027-05-16 만료 — 자동연장 확인)
+- 호스팅: GitHub Pages (무료)
+- 도메인: `hayonlab.com` 은 **Replit 에서 구매** (Replit → Research Hub 앱 → Domains → hayonlab.com → Manage 에서 DNS 관리). 2027-05-16 만료, 자동연장 켜져 있음 ($11.50/년)
+  - DNS 설정: A 레코드 `@` → 185.199.108.153 / 109.153 / 110.153 / 111.153, CNAME `www` → hayonchoi.github.io (바꾸지 마세요)
 - 기술: React + Vite + Tailwind CSS
