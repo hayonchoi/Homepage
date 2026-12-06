@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://steplab.kaist.ac.kr/sitemap.xml
