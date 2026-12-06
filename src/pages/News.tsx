@@ -22,6 +22,14 @@ export const newsItems: NewsItem[] = [
     images: ["ksehealth-2026-award-1.webp", "ksehealth-2026-award-2.webp"]
   },
   {
+    id: 8,
+    date: "Oct 2026",
+    title: "New paper: Perinatal PM2.5 exposure and social responsiveness in children",
+    category: "Publication",
+    content: "Prof. Hayon Michelle Choi's first-author paper 'Association between perinatal fine particulate matter and social responsiveness in children' has been published in Environmental Advances (2026). The study examines whether perinatal PM2.5 exposure is associated with quantitatively measured autism-related traits in children with and without an autism diagnosis, and which developmental windows matter most.",
+    link: "https://www.sciencedirect.com/science/article/pii/S2666765726000931"
+  },
+  {
     id: 6,
     date: "Oct 2026",
     title: "Research exchange visit to Yale and Harvard",
@@ -61,6 +69,22 @@ export const newsItems: NewsItem[] = [
     category: "Lab News",
     content: "We welcome Han Soo Bin (한수빈) as our first M.S. student. Soo Bin received her B.S. in Health Convergence & Biology (Double Major) from Ewha Womans University (2024). Her research will focus on climate change, invasive species dynamics, and emerging infectious disease risks.",
     link: ""
+  },
+  {
+    id: 9,
+    date: "Aug 2025",
+    title: "New paper: Green space exposure and neurodevelopmental delays among Medicaid enrollees",
+    category: "Publication",
+    content: "Prof. Hayon Michelle Choi's first-author paper 'Preconception, prenatal and early childhood exposure to green space and risk of neurodevelopmental delays: a national cohort study among Medicaid enrollees' has been published in Environment International (2025). Using a national cohort of more than 1.8 million mother–child pairs, the study examines how green space exposure before, during, and after pregnancy relates to children's neurodevelopment in socioeconomically disadvantaged populations.",
+    link: "https://www.sciencedirect.com/science/article/pii/S0160412025004179"
+  },
+  {
+    id: 10,
+    date: "Jun 2025",
+    title: "New paper: Temporal trends in temperature and firearm mortality",
+    category: "Publication",
+    content: "Prof. Hayon Michelle Choi's first-author paper 'Temporal trends in the association between temperature and firearm mortality' has been published in Environmental Research (2025). The study analyzes firearm mortality attributable to high temperatures in Alabama and Georgia from 2000 to 2020, with a focus on differences by race/ethnicity and sex.",
+    link: "https://www.sciencedirect.com/science/article/pii/S0013935125006358"
   },
   {
     id: 1,
