@@ -21,6 +21,7 @@ export function Footer() {
               <li><Link href="/publications" className="hover:text-accent transition-colors">Publications</Link></li>
               <li><Link href="/people" className="hover:text-accent transition-colors">Team Members</Link></li>
               <li><Link href="/news" className="hover:text-accent transition-colors">Lab News</Link></li>
+              <li><a href="https://healthybuilding.kr" target="_blank" rel="noopener" className="hover:text-accent transition-colors">건강 건물 점수 · healthybuilding.kr ↗</a></li>
             </ul>
           </div>
 
