@@ -28,6 +28,12 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // 다른 메뉴로 이동하면 새 페이지를 맨 위부터 보여줌
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    setMobileMenuOpen(false);
+  }, [location]);
+
   return (
     <header
       className={cn(
