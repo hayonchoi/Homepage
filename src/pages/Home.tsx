@@ -208,13 +208,23 @@ export default function Home() {
             {[
               {
                 title: "Climate-Health Impact",
-                description: "Identifying vulnerable populations and exploring various exposures and health outcomes. The group uses spatiotemporal data ranging from global to individual scales to examine the relationships between climate extremes and human health.",
-                topics: ["Heat and mortality", "Vulnerable population identification", "Extreme weather health outcomes", "Early warning systems"]
+                description: "How climate extremes — heat, hot nights, and shifting ecosystems — affect human health, and who is most vulnerable, using data from global multi-country to individual scales.",
+                topics: ["Heat-related mortality across countries", "Energy access and heat vulnerability", "Hot nights and health", "Climate change and infectious disease risk"]
               },
               {
-                title: "Greenspace & Built Environment",
-                description: "Applying GIS and machine learning skills to explore environmental exposures and their health effects. We also study Green Finance and The Taskforce on Nature-related Financial Disclosures (TNFD).",
-                topics: ["GIS and ML for environmental exposures", "Green Finance", "Nature-related Financial Disclosures (TNFD)", "Built environment and health"]
+                title: "Industrial Pollution & Environmental Justice",
+                description: "How living near industrial facilities shapes health across the life course, from birth outcomes to cognitive aging, and the socioeconomic disparities in pollution burden.",
+                topics: ["Industrial complexes and cognitive decline", "Industrial emissions and birth outcomes", "Environmental justice", "Wildfire, industry, and financial risk"]
+              },
+              {
+                title: "Nature, Biodiversity & Health",
+                description: "Applying GIS, land-cover data, and species distribution modeling to study how greenspace, landscape, and biodiversity relate to health, alongside Green Finance and TNFD.",
+                topics: ["Biodiversity and perceived stress", "Greenspace, blue space, and health", "GIS and ML for environmental exposures", "Green Finance and TNFD"]
+              },
+              {
+                title: "Technology-Based Health Solutions",
+                description: "Turning research into actionable public health tools, from early warning systems and smartphone apps to sensor-based monitoring of healthy indoor environments.",
+                topics: ["Early warning systems", "Personalized risk apps", "Healthy buildings and indoor sensing", "Public health communication"]
               }
             ].map((area, i) => (
               <motion.div

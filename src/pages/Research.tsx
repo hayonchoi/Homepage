@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 const imgClimateHealth = `${import.meta.env.BASE_URL}research-climate-health.jpg`;
 const imgGreenspace = `${import.meta.env.BASE_URL}research-greenspace.png`;
+const imgIndustrial = `${import.meta.env.BASE_URL}research-industrial.png`;
 const imgTechnology = `${import.meta.env.BASE_URL}research-technology.png`;
 
 const staggerContainer = {
@@ -23,39 +24,51 @@ const researchAreas = [
     id: "climate-health",
     image: imgClimateHealth,
     title: "Climate-Health Impact",
-    description: "Choi's research group examines the relationships between climate extremes and human health using spatiotemporal data ranging from global to individual scales. The group focuses on identifying vulnerable populations and exploring the complex pathways between various environmental exposures and health outcomes.",
+    description: "The group examines how climate extremes — heat, hot nights, and shifting ecosystems — affect human health, using spatiotemporal data from global multi-country datasets to individual-level records. A central focus is identifying who is most vulnerable and why, including the role of energy access and adaptive capacity.",
     topics: [
-      "Identifying vulnerable populations",
-      "Exploring various exposures and health outcomes",
-      "Heat-related mortality and morbidity",
-      "Extreme weather events and health",
+      "Heat-related mortality across multiple countries",
+      "Electricity use, energy access, and heat vulnerability",
+      "Hot nights (tropical nights) and health",
+      "Climate change, invasive species, and emerging infectious disease risk",
       "Early warning systems for climate-health risks"
+    ]
+  },
+  {
+    id: "industrial-pollution",
+    image: imgIndustrial,
+    title: "Industrial Pollution & Environmental Justice",
+    description: "The group investigates how living near industrial facilities shapes health across the life course, from birth outcomes to cognitive aging. Combining nationwide surveys, cohort data, and geospatial exposure modeling, this work highlights socioeconomic disparities in pollution burden, in collaboration with Yale University.",
+    topics: [
+      "Industrial-complex proximity and cognitive decline",
+      "Industrial sector emissions and adverse birth outcomes",
+      "Socioeconomic vulnerability and environmental justice",
+      "Address-linked environmental exposure in cohort studies",
+      "Wildfire, industry, and financial risk"
     ]
   },
   {
     id: "greenspace",
     image: imgGreenspace,
-    title: "Greenspace & Built Environment",
-    description: "The group applies GIS and machine learning skills to explore how the built environment — including greenspace, land use, and urban design — shapes environmental exposures and health. Additionally, the lab investigates Green Finance and The Taskforce on Nature-related Financial Disclosures (TNFD) as mechanisms for addressing nature-related risks.",
+    title: "Nature, Biodiversity & Health",
+    description: "The group applies GIS, land-cover data, and species distribution modeling to explore how greenspace, landscape structure, and biodiversity relate to mental and physical health. The lab also investigates Green Finance and the Taskforce on Nature-related Financial Disclosures (TNFD) as mechanisms for addressing nature-related risks.",
     topics: [
-      "Applying GIS and ML to explore environmental exposures",
-      "Greenspace and health outcomes",
-      "Urban-rural differences in environmental exposures",
-      "Green Finance",
-      "The Taskforce on Nature-related Financial Disclosures (TNFD)"
+      "Biodiversity (bird species richness) and perceived stress",
+      "Landscape ecological characteristics and mental health",
+      "Greenspace, blue space, and health outcomes",
+      "Applying GIS and ML to environmental exposures",
+      "Green Finance and TNFD"
     ]
   },
   {
     id: "technology",
     image: imgTechnology,
     title: "Technology-Based Health Solutions",
-    description: "The lab develops technology-based solutions to translate research insights into actionable public health tools. These include smartphone applications that deliver personalized risk information and early warning systems that alert communities to impending climate-related health threats.",
+    description: "The lab develops technology-based solutions that turn research insights into actionable public health tools, from early warning systems and smartphone applications to sensor-based monitoring of healthy indoor environments.",
     topics: [
-      "Smartphone application development",
-      "Early warning systems",
-      "Heat action plans",
-      "Public health communication tools",
-      "Personalized risk assessment"
+      "Early warning systems and heat action plans",
+      "Smartphone applications for personalized risk",
+      "Healthy buildings and multimodal indoor sensing",
+      "Public health communication tools"
     ]
   }
 ];
