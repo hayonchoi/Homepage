@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, ChevronRight, FileText, Users, Globe } from "lucide-react";
+import { ArrowRight, ChevronRight, Globe, Factory, Leaf, Smartphone } from "lucide-react";
 const heroBg = `${import.meta.env.BASE_URL}hero-bg-green-city.png`;
 const logo = `${import.meta.env.BASE_URL}step-lab-logo-new-transparent.png`;
 const BASE = import.meta.env.BASE_URL;
@@ -80,22 +80,19 @@ export default function Home() {
       {/* Quick Stats / Highlights */}
       <section className="py-12 bg-white relative z-20 -mt-10 mx-6 md:mx-12 rounded-xl shadow-xl border border-gray-100">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-gray-200">
-            <div className="flex flex-col items-center text-center p-4">
-              <Globe className="w-10 h-10 text-accent mb-4" strokeWidth={1.5} />
-              <h3 className="font-serif text-2xl font-bold text-primary mb-2">Climate-Health</h3>
-              <p className="text-gray-500 text-sm">Identifying vulnerable populations and health outcomes</p>
-            </div>
-            <div className="flex flex-col items-center text-center p-4 pt-8 md:pt-4">
-              <FileText className="w-10 h-10 text-accent mb-4" strokeWidth={1.5} />
-              <h3 className="font-serif text-2xl font-bold text-primary mb-2">Greenspace</h3>
-              <p className="text-gray-500 text-sm">GIS and ML to explore environmental exposures</p>
-            </div>
-            <div className="flex flex-col items-center text-center p-4 pt-8 md:pt-4">
-              <Users className="w-10 h-10 text-accent mb-4" strokeWidth={1.5} />
-              <h3 className="font-serif text-2xl font-bold text-primary mb-2">Health Equity</h3>
-              <p className="text-gray-500 text-sm">Technology-based early warning systems</p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:divide-x divide-gray-200">
+            {[
+              { Icon: Globe, title: "Climate-Health", desc: "Heat, energy access, and vulnerable populations" },
+              { Icon: Factory, title: "Industrial Exposure", desc: "Living near industry, from birth to cognitive aging" },
+              { Icon: Leaf, title: "Nature & Biodiversity", desc: "Greenspace, biodiversity, and mental health" },
+              { Icon: Smartphone, title: "Health Technology", desc: "Early warning, apps, and healthy buildings" },
+            ].map(({ Icon, title, desc }) => (
+              <Link key={title} href="/research" className="flex flex-col items-center text-center p-4 group">
+                <Icon className="w-10 h-10 text-accent mb-4 group-hover:scale-110 transition-transform" strokeWidth={1.5} />
+                <h3 className="font-serif text-xl font-bold text-primary mb-2 group-hover:text-accent transition-colors">{title}</h3>
+                <p className="text-gray-500 text-sm">{desc}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -208,8 +205,8 @@ export default function Home() {
             {[
               {
                 title: "Climate-Health Impact",
-                description: "How climate extremes — heat, hot nights, and shifting ecosystems — affect human health, and who is most vulnerable, using data from global multi-country to individual scales.",
-                topics: ["Heat-related mortality across countries", "Energy access and heat vulnerability", "Hot nights and health", "Climate change and infectious disease risk"]
+                description: "How climate extremes — heat waves and shifting ecosystems — affect human health, and who is most vulnerable, using data from global multi-country to individual scales.",
+                topics: ["Heat-related mortality across countries", "Energy access and heat vulnerability", "Climate change and infectious disease risk", "Vulnerable population identification"]
               },
               {
                 title: "Industrial Pollution & Environmental Justice",

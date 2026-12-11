@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
-const imgClimateHealth = `${import.meta.env.BASE_URL}research-climate-health.jpg`;
-const imgGreenspace = `${import.meta.env.BASE_URL}research-greenspace.png`;
-const imgIndustrial = `${import.meta.env.BASE_URL}research-industrial.png`;
-const imgTechnology = `${import.meta.env.BASE_URL}research-technology.png`;
+const imgClimateHealth = `${import.meta.env.BASE_URL}research-area-climate.png`;
+const imgGreenspace = `${import.meta.env.BASE_URL}research-area-nature.png`;
+const imgIndustrial = `${import.meta.env.BASE_URL}research-area-industrial.png`;
+const imgTechnology = `${import.meta.env.BASE_URL}research-area-tech.png`;
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -24,11 +24,10 @@ const researchAreas = [
     id: "climate-health",
     image: imgClimateHealth,
     title: "Climate-Health Impact",
-    description: "The group examines how climate extremes — heat, hot nights, and shifting ecosystems — affect human health, using spatiotemporal data from global multi-country datasets to individual-level records. A central focus is identifying who is most vulnerable and why, including the role of energy access and adaptive capacity.",
+    description: "The group examines how climate extremes — heat waves and shifting ecosystems — affect human health, using spatiotemporal data from global multi-country datasets to individual-level records. A central focus is identifying who is most vulnerable and why, including the role of energy access and adaptive capacity.",
     topics: [
       "Heat-related mortality across multiple countries",
       "Electricity use, energy access, and heat vulnerability",
-      "Hot nights (tropical nights) and health",
       "Climate change, invasive species, and emerging infectious disease risk",
       "Early warning systems for climate-health risks"
     ]
