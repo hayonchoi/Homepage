@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, ChevronRight, Globe, Factory, Leaf, Smartphone } from "lucide-react";
-const heroBg = `${import.meta.env.BASE_URL}hero-bg-green-city.png`;
-const logo = `${import.meta.env.BASE_URL}step-lab-logo-new-transparent.png`;
+const heroBg = `${import.meta.env.BASE_URL}hero-bg-2026.jpg`;
+const logo = `${import.meta.env.BASE_URL}step-lab-logo-2026.png`;
 const BASE = import.meta.env.BASE_URL;
 
 const fadeInUp = {
@@ -22,7 +22,7 @@ const staggerContainer = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background w-full overflow-hidden">
+    <div className="min-h-screen bg-background w-full overflow-hidden -mt-4">
       {/* Hero Section */}
       <section className="relative h-[90vh] md:h-screen flex items-end justify-start bg-primary text-white overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
@@ -42,7 +42,7 @@ export default function Home() {
             className="max-w-xl"
           >
             <motion.div variants={fadeInUp} className="mb-5">
-              <img src={logo} alt="STEP LAB" className="h-24 w-auto" />
+              <img src={logo} alt="STEP LAB" className="h-16 md:h-20 w-auto drop-shadow-[0_0_18px_rgba(255,255,255,0.35)]" />
             </motion.div>
 
             <motion.div variants={fadeInUp} className="mb-3">

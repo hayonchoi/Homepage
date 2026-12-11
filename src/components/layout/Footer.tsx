@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-const logo = `${import.meta.env.BASE_URL}step-lab-logo-new-transparent.png`;
+const logo = `${import.meta.env.BASE_URL}step-lab-logo-2026.png`;
 
 export function Footer() {
   return (
