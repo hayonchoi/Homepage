@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Linkedin, BookOpen, FileText, MapPin } from "lucide-react";
+import { Mail, Linkedin, BookOpen, FileText, MapPin, User } from "lucide-react";
 import { useState } from "react";
 const professorPhoto = `${import.meta.env.BASE_URL}professor-choi.png`;
 
@@ -101,6 +101,28 @@ const students = [
     keywords: ["Healthy Buildings", "Cyber-Physical Systems", "Multimodal Sensing"],
     email: "seongyun.ku@stonybrook.edu",
     photo: `${BASE}student-ku-seongyun.jpg`
+  },
+  {
+    id: "intern3",
+    name: "Sunwoo Yu",
+    nameKo: "유선우",
+    role: "Intern Researcher",
+    education: "B.S. Nursing, Korea University",
+    research: "",
+    keywords: ["Wildfire & Health", "U.S. Mortality Data", "Data Preprocessing"],
+    email: "cy12331@korea.ac.kr",
+    photo: ""
+  },
+  {
+    id: "intern4",
+    name: "Jihyun Yoo",
+    nameKo: "유지현",
+    role: "Intern Researcher",
+    education: "",
+    research: "",
+    keywords: ["Commuting & Health", "Environmental Exposure", "Systematic Review"],
+    email: "jihyn.yoo@gmail.com",
+    photo: ""
   }
 ];
 
@@ -119,6 +141,7 @@ function StudentCard({ member }: { member: (typeof students)[number] }) {
     >
       {/* Photo */}
       <div className="relative overflow-hidden bg-gray-100 aspect-[3/4]">
+        {member.photo ? (
         <img
           src={member.photo}
           alt={member.name}
@@ -128,6 +151,11 @@ function StudentCard({ member }: { member: (typeof students)[number] }) {
             e.currentTarget.style.display = "none";
           }}
         />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
+            <User size={72} className="text-gray-300" strokeWidth={1.25} />
+          </div>
+        )}
         {/* Email icon — bottom-right */}
         <a
           href={`mailto:${member.email}`}
