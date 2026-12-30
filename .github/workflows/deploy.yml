@@ -28,6 +28,12 @@ jobs:
       - run: npm run build
       # 새로고침/직접 접속 시에도 /people 같은 주소가 열리도록 SPA fallback
       - run: cp dist/index.html dist/404.html
+      # 메뉴 페이지마다 research.html 같은 파일을 만들어, 구글이 "없는 페이지(404)"로 보지 않게 함
+      # (페이지 목록은 src/App.tsx 의 path="/..." 에서 자동으로 가져옴)
+      - run: |
+          pages=$(grep -o 'path="/[a-z][a-z-]*"' src/App.tsx | cut -d'"' -f2)
+          test -n "$pages"
+          for p in $pages; do cp dist/index.html "dist$p.html"; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
