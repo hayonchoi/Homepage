@@ -18,7 +18,7 @@ const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <div className="flex flex-col min-h-screen pt-20">
+    <main className="flex min-h-screen flex-col pt-20">
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/research" component={Research} />
@@ -30,7 +30,7 @@ function Router() {
         <Route path="/gallery" component={PhotoGallery} />
         <Route component={NotFound} />
       </Switch>
-    </div>
+    </main>
   );
 }
 

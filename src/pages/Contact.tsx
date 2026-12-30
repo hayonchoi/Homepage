@@ -1,122 +1,94 @@
-import { motion } from "framer-motion";
-import { MapPin, Mail, BookOpen, GraduationCap, Users } from "lucide-react";
+import type { ReactNode } from "react";
+import { ButtonLink, PageHeader } from "@/components/site";
+
+const EMAIL = "hayon.michelle@kaist.ac.kr";
+
+const lookingFor = [
+  "Background in public health, epidemiology, environmental science, or related fields",
+  "Interest in climate change and its impacts on human health",
+  "Experience or interest in spatiotemporal data analysis, GIS, or machine learning",
+  "Self-motivated and passionate about health equity",
+];
+
+// 기업·기관이 문의할 수 있는 주제 (Research 페이지의 기술 분야와 같은 내용)
+const partnerTopics = [
+  "Healthy buildings and multimodal indoor sensing",
+  "Early warning systems and heat action plans",
+  "Smartphone applications for personalized risk",
+  "Green Finance and TNFD",
+];
+
+function Block({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="border-t border-border py-8 first:border-t-0 first:pt-0">
+      <h3 className="text-2xl md:text-3xl">{title}</h3>
+      <div className="mt-4 max-w-[40em] space-y-4 text-[17px] leading-relaxed">{children}</div>
+    </div>
+  );
+}
 
 export default function Contact() {
   return (
-    <div className="min-h-screen bg-gray-50 pt-12 pb-24">
-      <div className="container mx-auto px-6 md:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl mb-16"
-        >
-          <h1 className="font-serif text-5xl md:text-6xl font-bold text-primary mb-6">Join STEP Lab</h1>
-          <p className="text-xl text-gray-600 leading-relaxed">
-            We are looking for motivated students and researchers who are passionate about climate change, environmental health, and public health equity at KAIST.
-          </p>
-        </motion.div>
+    <div>
+      <PageHeader title="Join or partner">
+        We are looking for motivated students and researchers who are passionate about climate change, environmental health, and public health equity at KAIST.
+      </PageHeader>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 md:p-12 mb-8 relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-1 bg-accent"></div>
-
-              <h2 className="font-serif text-3xl font-bold text-primary mb-6">Prospective Students</h2>
-
-              <div className="space-y-8">
-                <div>
-                  <h3 className="flex items-center text-lg font-bold text-primary mb-3">
-                    <GraduationCap size={20} className="text-accent mr-2" />
-                    Graduate Students (Ph.D. / M.S.)
-                  </h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    If you are interested in pursuing graduate studies with the STEP Lab, please apply through the KAIST admissions process. We encourage you to reach out to Prof. Choi in advance to discuss your research interests.
-                  </p>
-                  <p className="text-gray-600 leading-relaxed">
-                    Please email your CV, transcripts, and a brief description of your research interests with the subject line <code className="bg-gray-100 px-1.5 py-0.5 rounded text-sm text-primary">[Prospective Student] Your Name</code>.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="flex items-center text-lg font-bold text-primary mb-3">
-                    <Users size={20} className="text-accent mr-2" />
-                    Undergraduate Research
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    Undergraduate students interested in gaining hands-on research experience in environmental health and climate science are welcome to apply. Please send your CV and a brief statement of interest to Prof. Choi.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="flex items-center text-lg font-bold text-primary mb-3">
-                    <BookOpen size={20} className="text-accent mr-2" />
-                    What We Look For
-                  </h3>
-                  <ul className="list-disc pl-5 space-y-2 text-gray-600 marker:text-accent">
-                    <li>Background in public health, epidemiology, environmental science, or related fields</li>
-                    <li>Interest in climate change and its impacts on human health</li>
-                    <li>Experience or interest in spatiotemporal data analysis, GIS, or machine learning</li>
-                    <li>Self-motivated and passionate about health equity</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-10 pt-6 border-t border-gray-100">
-                <a
-                  href="mailto:hayon.michelle@kaist.ac.kr"
-                  className="inline-flex items-center justify-center bg-primary hover:bg-accent text-white px-6 py-3 rounded-md font-medium transition-colors w-full sm:w-auto"
-                  data-testid="btn-contact-email"
-                >
-                  <Mail size={18} className="mr-2" /> Email Prof. Choi
-                </a>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="space-y-8"
-          >
-            <div className="bg-primary text-white rounded-2xl shadow-xl p-8 md:p-12 relative overflow-hidden">
-              <div className="absolute -right-20 -bottom-20 w-64 h-64 border-[40px] border-white/10 rounded-full blur-xl"></div>
-
-              <h2 className="font-serif text-3xl font-bold mb-8 relative z-10">Contact Information</h2>
-
-              <div className="space-y-6 relative z-10">
-                <div className="flex items-start">
-                  <MapPin size={24} className="text-accent mr-4 flex-shrink-0 mt-1" />
-                  <div>
-                    <h4 className="font-bold text-white mb-1">Location</h4>
-                    <p className="text-white/80 leading-relaxed">
-                      KAIST<br />
-                      Korea Advanced Institute of Science and Technology<br />
-                      Daejeon, South Korea
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <Mail size={24} className="text-accent mr-4 flex-shrink-0 mt-1" />
-                  <div>
-                    <h4 className="font-bold text-white mb-1">Email</h4>
-                    <a href="mailto:hayon.michelle@kaist.ac.kr" className="text-accent hover:underline transition-colors block">
-                      hayon.michelle@kaist.ac.kr
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </motion.div>
+      <section id="students" className="scroll-mt-20 bg-white py-16 md:py-24">
+        <div className="wrap grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-24">
+          <h2 className="text-4xl md:text-[52px]">For students</h2>
+          <div>
+            <Block title="Graduate students (Ph.D. / M.S.)">
+              <p>
+                If you are interested in pursuing graduate studies with the STEP Lab, please apply through the KAIST admissions process. We encourage you to reach out to Prof. Choi in advance to discuss your research interests.
+              </p>
+              <p>
+                Please email your CV, transcripts, and a brief description of your research interests with the subject line{" "}
+                <strong className="font-semibold">[Prospective Student] Your Name</strong>.
+              </p>
+            </Block>
+            <Block title="Undergraduate research">
+              <p>
+                Undergraduate students interested in gaining hands-on research experience in environmental health and climate science are welcome to apply. Please send your CV and a brief statement of interest to Prof. Choi.
+              </p>
+            </Block>
+            <Block title="What we look for">
+              <ul className="list-disc space-y-2 pl-5 marker:text-accent">
+                {lookingFor.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </Block>
+            <ButtonLink href={`mailto:${EMAIL}?subject=${encodeURIComponent("[Prospective Student] Your Name")}`}>Email Prof. Choi</ButtonLink>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section id="partners" className="scroll-mt-20 bg-[#0b3b3a] py-16 text-[#eef5f3] md:py-24">
+        <div className="wrap grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-24">
+          <h2 className="text-4xl md:text-[52px]">For companies and institutions</h2>
+          <div>
+            <p className="max-w-[36em] text-lg leading-relaxed">
+              If your work touches environment and health, tell us what you are trying to find out. These are the applied topics we work on:
+            </p>
+            <ul className="mt-7">
+              {partnerTopics.map((t) => <li key={t} className="border-t border-white/25 py-3.5 text-lg">{t}</li>)}
+            </ul>
+            <div className="mt-7">
+              <ButtonLink look="bright" href={`mailto:${EMAIL}?subject=${encodeURIComponent("[Partnership] Your organization")}`}>Email Prof. Choi</ButtonLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap grid gap-5 py-16 md:py-24 lg:grid-cols-[5fr_6fr] lg:gap-24">
+        <h2 className="text-4xl md:text-[52px]">Find us</h2>
+        <address className="text-lg not-italic leading-relaxed">
+          Korea Advanced Institute of Science and Technology (KAIST)
+          <br />
+          N26-326, 291 Daehak-ro, Yuseong, Daejeon, South Korea
+          <br />
+          <a href={`mailto:${EMAIL}`} className="mt-2 inline-block font-semibold text-accent underline underline-offset-4">{EMAIL}</a>
+        </address>
+      </section>
     </div>
   );
 }

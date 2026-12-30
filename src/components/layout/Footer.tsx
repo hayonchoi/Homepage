@@ -1,48 +1,52 @@
 import { Link } from "wouter";
 const logo = `${import.meta.env.BASE_URL}step-lab-logo-2026.png`;
 
+const links = [
+  { href: "/research", label: "Research" },
+  { href: "/people", label: "People" },
+  { href: "/publications", label: "Publications" },
+  { href: "/news", label: "News" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/collaborations", label: "Collaborations" },
+  { href: "/contact", label: "Join or partner" },
+];
+
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground py-12 md:py-16 border-t border-primary-foreground/10" data-testid="layout-footer">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          <div className="col-span-1 md:col-span-2">
-            <img src={logo} alt="STEP LAB" className="h-16 w-auto mb-4 brightness-0 invert opacity-90" />
-            <p className="text-primary-foreground/70 text-sm tracking-widest uppercase mb-4">Smart Transformation for Environmental Public-health</p>
-            <p className="text-primary-foreground/80 max-w-sm leading-relaxed text-sm">
-              Pioneering the Smart Transformation of Environmental Data into Public Health Protection at KAIST.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-6 tracking-wide text-sm uppercase text-white">Links</h4>
-            <ul className="space-y-3 text-sm text-primary-foreground/80">
-              <li><Link href="/research" className="hover:text-accent transition-colors">Research Areas</Link></li>
-              <li><Link href="/publications" className="hover:text-accent transition-colors">Publications</Link></li>
-              <li><Link href="/people" className="hover:text-accent transition-colors">Team Members</Link></li>
-              <li><Link href="/news" className="hover:text-accent transition-colors">Lab News</Link></li>
-              <li><a href="https://healthybuilding.kr" target="_blank" rel="noopener" className="hover:text-accent transition-colors">건강 건물 점수 · healthybuilding.kr ↗</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-6 tracking-wide text-sm uppercase text-white">Contact</h4>
-            <ul className="space-y-3 text-sm text-primary-foreground/80">
-              <li>KAIST</li>
-              <li>Korea Advanced Institute of Science and Technology</li>
-              <li className="pt-2">
-                <a href="mailto:hayon.michelle@kaist.ac.kr" className="text-accent hover:underline">
-                  hayon.michelle@kaist.ac.kr
-                </a>
-              </li>
-            </ul>
-          </div>
+    <footer className="bg-primary text-primary-foreground" data-testid="layout-footer">
+      <div className="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[5fr_3fr_3fr]">
+        <div>
+          <img src={logo} alt="STEP Lab" width={174} height={48} loading="lazy" className="h-12 w-auto brightness-0 invert" />
+          <p className="mt-5 max-w-[22em] font-serif text-xl leading-snug">
+            Smart Transformation for Environmental Public-health
+          </p>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center text-xs text-primary-foreground/50">
-          <p>© {new Date().getFullYear()} STEP Lab, KAIST. All rights reserved.</p>
-        </div>
+        <ul className="grid grid-cols-2 content-start gap-x-6 text-[15px]">
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="inline-block py-1.5 underline-offset-4 hover:underline">{l.label}</Link>
+            </li>
+          ))}
+        </ul>
+
+        <address className="text-[15px] not-italic leading-relaxed">
+          Korea Advanced Institute of Science and Technology (KAIST)
+          <br />
+          N26-326, 291 Daehak-ro, Yuseong, Daejeon
+          <br />
+          <a href="mailto:hayon.michelle@kaist.ac.kr" className="inline-block py-1.5 underline underline-offset-4">
+            hayon.michelle@kaist.ac.kr
+          </a>
+          <br />
+          <a href="https://healthybuilding.kr" target="_blank" rel="noopener" className="inline-block py-1.5 underline underline-offset-4">
+            건강 건물 점수, healthybuilding.kr
+          </a>
+        </address>
       </div>
+      <p className="wrap border-t border-white/15 py-6 text-sm text-white/70">
+        © {new Date().getFullYear()} STEP Lab, KAIST. All rights reserved.
+      </p>
     </footer>
   );
 }

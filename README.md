@@ -18,8 +18,10 @@
 | 사진 갤러리 | `src/pages/PhotoGallery.tsx` | `sections` → `photos` 목록 |
 | 연구 분야 | `src/pages/Research.tsx` | `researchAreas` 목록 |
 | 협력 기관 | `src/pages/Collaborations.tsx` | `collaborators` 목록 |
-| 메인 화면 문구 | `src/pages/Home.tsx` | |
-| 연락처 / Join Us | `src/pages/Contact.tsx` | |
+| 메인 화면 문구 | `src/pages/Home.tsx` | 소식은 `News.tsx` 목록에서 자동으로 가져옴 |
+| 영상 | `src/components/FilmPlayer.tsx` | `films` 목록. 파일은 `public/films` 폴더 |
+| 첫 화면 배경 영상 | `public/films/hero-city.mp4` | 휴대폰용은 `hero-city-small.mp4`, 정지 화면은 `hero-city.jpg` |
+| 연락처 / 학생·기업 안내 | `src/pages/Contact.tsx` | `lookingFor`, `partnerTopics` 목록 |
 | 메뉴 / 하단 | `src/components/layout/Navbar.tsx`, `Footer.tsx` | |
 
 ### 사진 추가하기

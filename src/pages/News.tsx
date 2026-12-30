@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { Calendar, ExternalLink } from "lucide-react";
+import { PageHeader, textLink } from "@/components/site";
 
 export type NewsItem = {
   id: number;
@@ -96,106 +95,44 @@ export const newsItems: NewsItem[] = [
   }
 ];
 
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08 }
-  }
-};
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-};
-
-const categoryColors: Record<string, string> = {
-  "Publication": "bg-accent/10 text-accent border-accent/20",
-  "Award": "bg-amber-50 text-amber-700 border-amber-200",
-  "Lab News": "bg-emerald-50 text-emerald-700 border-emerald-200",
-  "Presentation": "bg-blue-50 text-blue-700 border-blue-200",
-};
-
 export default function News() {
   return (
-    <div className="min-h-screen bg-white pt-12 pb-24">
-      <div className="container mx-auto px-6 md:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl mb-16"
-        >
-          <h1 className="font-serif text-5xl md:text-6xl font-bold text-primary mb-6">News</h1>
-          <p className="text-xl text-gray-600 leading-relaxed">
-            Latest publications, announcements, and updates from STEP Lab.
-          </p>
-        </motion.div>
+    <div className="pb-24">
+      <PageHeader title="News">Latest publications, announcements, and updates from STEP Lab.</PageHeader>
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="space-y-10 max-w-4xl"
-        >
-          {newsItems.map((item) => (
-            <motion.div
-              key={item.id}
-              variants={fadeInUp}
-              className="relative pl-8 md:pl-0"
-            >
-              <div className="hidden md:block absolute left-[72px] top-0 bottom-0 w-px bg-gray-200 -z-10"></div>
-              <div className="md:hidden absolute left-0 top-0 bottom-0 w-px bg-gray-200 -z-10"></div>
-
-              <div className="flex flex-col md:flex-row gap-4 md:gap-10">
-                <div className="md:w-[72px] flex-shrink-0 pt-1 relative">
-                  <div className="absolute left-[-32.5px] md:left-[68.5px] top-2.5 w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-white"></div>
-                  <div className="flex items-center text-sm font-mono text-gray-400">
-                    <Calendar size={13} className="mr-1.5" />
-                    {item.date}
-                  </div>
-                </div>
-
-                <div className="bg-gray-50 border border-gray-100 rounded-xl p-6 md:p-8 hover:shadow-md transition-shadow group w-full">
-                  <span className={`inline-block px-2.5 py-0.5 border rounded text-xs font-medium mb-3 ${categoryColors[item.category] ?? "bg-gray-100 text-gray-600 border-gray-200"}`}>
-                    {item.category}
-                  </span>
-                  <h2 className="font-serif text-xl font-bold text-primary mb-3 group-hover:text-accent transition-colors">
-                    {item.title}
-                  </h2>
-                  <p className="text-gray-600 leading-relaxed text-sm">
-                    {item.content}
-                  </p>
-                  {item.images && item.images.length > 0 && (
-                    <div className={`mt-5 grid gap-3 ${item.images.length > 1 ? "sm:grid-cols-2" : ""}`}>
-                      {item.images.map((src) => (
-                        <a key={src} href={`${import.meta.env.BASE_URL}news/${src}`} target="_blank" rel="noopener noreferrer">
-                          <img
-                            src={`${import.meta.env.BASE_URL}news/${src}`}
-                            alt={item.title}
-                            loading="lazy"
-                            className="w-full aspect-[4/3] object-cover rounded-lg border border-gray-200"
-                          />
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                  {item.link && (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center text-sm font-medium text-accent hover:text-primary transition-colors"
-                    >
-                      <ExternalLink size={14} className="mr-1.5" /> View Paper
+      <ul className="wrap">
+        {newsItems.map((item) => (
+          <li key={item.id} id={`news-${item.id}`} className="grid scroll-mt-20 gap-3 border-t border-border py-10 md:py-14 lg:grid-cols-[180px_1fr] lg:gap-10">
+            <p className="text-muted-foreground lg:pt-1.5">
+              {item.date}
+              <br className="hidden lg:block" />
+              <span className="lg:hidden">, </span>
+              {item.category}
+            </p>
+            <article>
+              <h2 className="max-w-[26em] text-2xl md:text-3xl">{item.title}</h2>
+              <p className="mt-4 max-w-[42em] text-[17px] leading-relaxed">{item.content}</p>
+              {item.link && (
+                <a href={item.link} target="_blank" rel="noopener noreferrer" className={`mt-4 inline-block ${textLink}`}>Read the paper</a>
+              )}
+              {item.images && item.images.length > 0 && (
+                <div className="mt-7 grid max-w-[960px] grid-cols-2 gap-3 md:gap-4">
+                  {item.images.map((src, i) => (
+                    <a key={src} href={`${import.meta.env.BASE_URL}news/${src}`} target="_blank" rel="noopener noreferrer">
+                      <img
+                        src={`${import.meta.env.BASE_URL}news/${src}`}
+                        alt={`${item.title}, photo ${i + 1}`}
+                        loading="lazy"
+                        className="aspect-[4/3] w-full rounded object-cover"
+                      />
                     </a>
-                  )}
+                  ))}
                 </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
+              )}
+            </article>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

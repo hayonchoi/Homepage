@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { FileText, ExternalLink } from "lucide-react";
+import { PageHeader, textLink } from "@/components/site";
 
 const publicationsData = [
   {
@@ -415,166 +414,89 @@ const publicationsData = [
   }
 ];
 
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.05 }
-  }
-};
+const years = Array.from(new Set(publicationsData.map((p) => p.year))).sort((a, b) => b - a);
+const allTags = Array.from(new Set(publicationsData.flatMap((p) => p.tags))).sort();
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 15 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }
-};
+// 주소가 /publications?topic=Greenspace 처럼 끝나면 그 주제를 먼저 보여줍니다.
+function topicFromAddress() {
+  const topic = new URLSearchParams(window.location.search).get("topic");
+  return topic && allTags.includes(topic) ? topic : "all";
+}
+
+const selectStyle = "h-12 w-full rounded border border-input bg-white px-3 text-base sm:w-60";
 
 export default function Publications() {
   const [yearFilter, setYearFilter] = useState("all");
-  const [tagFilter, setTagFilter] = useState("all");
+  const [tagFilter, setTagFilter] = useState(topicFromAddress);
 
-  const years = [...new Set(publicationsData.map(pub => pub.year))].sort((a, b) => b - a);
-  const allTags = [...new Set(publicationsData.flatMap(pub => pub.tags))].sort();
-
-  const filteredPubs = publicationsData.filter(pub => {
-    if (yearFilter !== "all" && pub.year.toString() !== yearFilter) return false;
-    if (tagFilter !== "all" && !pub.tags.includes(tagFilter)) return false;
-    return true;
-  });
+  const filteredPubs = publicationsData.filter(
+    (p) => (yearFilter === "all" || String(p.year) === yearFilter) && (tagFilter === "all" || p.tags.includes(tagFilter)),
+  );
+  const filtered = yearFilter !== "all" || tagFilter !== "all";
 
   return (
-    <div className="min-h-screen bg-white pt-12 pb-24">
-      <div className="container mx-auto px-6 md:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl mb-12"
-        >
-          <h1 className="font-serif text-5xl md:text-6xl font-bold text-primary mb-6">Publications</h1>
-          <p className="text-xl text-gray-600 leading-relaxed">
-            Publications from the STEP Lab on climate change, environmental exposures, and human health.{" "}
-            <a
-              href="https://scholar.google.com/citations?user=xcD-PDIAAAAJ&hl=en&sortby=pubdate"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent hover:underline font-medium"
-            >
-              View full list on Google Scholar
-            </a>
+    <div className="pb-28">
+      <PageHeader title="Publications">
+        Publications from the STEP Lab on climate change, environmental exposures, and human health.{" "}
+        <a href="https://scholar.google.com/citations?user=xcD-PDIAAAAJ&hl=en&sortby=pubdate" target="_blank" rel="noopener noreferrer" className={textLink}>
+          Full list on Google Scholar
+        </a>
+      </PageHeader>
+
+      <div className="wrap">
+        <div className="mb-14 flex flex-wrap items-end gap-x-5 gap-y-4 border-y border-border py-6">
+          <label className="w-full text-sm font-medium sm:w-auto">
+            <span className="mb-1.5 block">Topic</span>
+            <select value={tagFilter} onChange={(e) => setTagFilter(e.target.value)} className={selectStyle} data-testid="filter-topic">
+              <option value="all">All topics</option>
+              {allTags.map((tag) => <option key={tag}>{tag}</option>)}
+            </select>
+          </label>
+          <label className="w-full text-sm font-medium sm:w-auto">
+            <span className="mb-1.5 block">Year</span>
+            <select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} className={selectStyle} data-testid="filter-year">
+              <option value="all">All years</option>
+              {years.map((year) => <option key={year}>{year}</option>)}
+            </select>
+          </label>
+          <p role="status" className="flex h-12 items-center text-muted-foreground">
+            {filteredPubs.length} {filteredPubs.length === 1 ? "publication" : "publications"}
           </p>
-        </motion.div>
-
-        {/* Filters */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-col gap-4 mb-12 bg-gray-50 p-4 rounded-lg border border-gray-100"
-        >
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-sm font-medium text-gray-500 mr-2 flex-shrink-0">Year:</span>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setYearFilter("all")}
-                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${yearFilter === "all" ? "bg-primary text-white" : "bg-white text-gray-600 border border-gray-200 hover:border-gray-300"}`}
-              >All</button>
-              {years.map(year => (
-                <button
-                  key={year}
-                  onClick={() => setYearFilter(year.toString())}
-                  className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${yearFilter === year.toString() ? "bg-primary text-white" : "bg-white text-gray-600 border border-gray-200 hover:border-gray-300"}`}
-                  data-testid={`filter-type-${year}`}
-                >{year}</button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-sm font-medium text-gray-500 mr-2 flex-shrink-0">Topic:</span>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setTagFilter("all")}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${tagFilter === "all" ? "bg-accent text-white" : "bg-white text-gray-600 border border-gray-200 hover:border-gray-300"}`}
-              >All</button>
-              {allTags.map(tag => (
-                <button
-                  key={tag}
-                  onClick={() => setTagFilter(tag)}
-                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${tagFilter === tag ? "bg-accent text-white" : "bg-white text-gray-600 border border-gray-200 hover:border-gray-300"}`}
-                >{tag}</button>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Publications List */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="space-y-5"
-        >
-          {filteredPubs.map((pub) => (
-            <motion.div
-              key={pub.id}
-              variants={fadeInUp}
-              className="group border border-gray-100 hover:border-accent/30 rounded-xl p-6 md:p-8 bg-white hover:shadow-lg transition-all relative overflow-hidden"
-              data-testid={`publication-${pub.id}`}
-            >
-              <div className="absolute left-0 top-0 bottom-0 w-1 bg-transparent group-hover:bg-accent transition-colors"></div>
-
-              <div className="flex flex-col md:flex-row md:items-start gap-5">
-                <div className="flex-shrink-0 flex items-center justify-center w-14 h-14 rounded-full bg-gray-50 text-primary group-hover:bg-accent/10 group-hover:text-accent transition-colors border border-gray-100">
-                  <FileText strokeWidth={1.5} size={24} />
-                </div>
-
-                <div className="flex-grow">
-                  <div className="flex flex-wrap items-center gap-2 mb-2 text-xs font-mono">
-                    <span className="px-2 py-1 bg-primary text-white rounded">{pub.year}</span>
-                    <span className="text-accent font-medium">{pub.venue}</span>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-primary mb-1.5 leading-snug">
-                    {pub.link ? (
-                      <a href={pub.link} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
-                        {pub.title}
-                      </a>
-                    ) : pub.title}
-                  </h3>
-
-                  <p className="text-gray-500 text-sm mb-3">{pub.authors}</p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    {pub.tags.map(tag => (
-                      <button
-                        key={tag}
-                        onClick={() => setTagFilter(tag)}
-                        className="text-xs px-2 py-0.5 rounded-full bg-accent/10 text-accent hover:bg-accent hover:text-white transition-colors cursor-pointer font-medium"
-                      >{tag}</button>
-                    ))}
-                  </div>
-
-                  {pub.link && (
-                    <a
-                      href={pub.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-medium text-gray-400 hover:text-accent transition-colors flex items-center mt-2"
-                    >
-                      <ExternalLink size={13} className="mr-1.5" /> View Paper
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-
-          {filteredPubs.length === 0 && (
-            <div className="text-center py-20 bg-gray-50 rounded-xl border border-gray-100">
-              <p className="text-gray-500">No publications found matching the selected filters.</p>
-            </div>
+          {filtered && (
+            <button type="button" onClick={() => { setYearFilter("all"); setTagFilter("all"); }} className={`h-12 ${textLink}`}>
+              Show all
+            </button>
           )}
-        </motion.div>
+        </div>
+
+        {years.map((year) => {
+          const pubs = filteredPubs.filter((p) => p.year === year);
+          if (pubs.length === 0) return null;
+          return (
+            <section key={year} className="mb-14 grid gap-4 lg:grid-cols-[180px_1fr] lg:gap-10">
+              <h2 className="text-4xl lining-nums lg:sticky lg:top-28 lg:self-start">{year}</h2>
+              <ul>
+                {pubs.map((pub) => (
+                  <li key={pub.id} className="border-t border-border py-6" data-testid={`publication-${pub.id}`}>
+                    <h3 className="max-w-[44em] font-sans text-lg leading-snug tracking-normal md:text-xl">
+                      {pub.link ? (
+                        <a href={pub.link} target="_blank" rel="noopener noreferrer" className="underline decoration-border decoration-2 underline-offset-4 hover:text-accent hover:decoration-accent">
+                          {pub.title}
+                        </a>
+                      ) : pub.title}
+                    </h3>
+                    <p className="mt-2 text-accent">{pub.venue}</p>
+                    <p className="mt-1 max-w-[60em] text-[15px] text-muted-foreground">{pub.authors}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+
+        {filteredPubs.length === 0 && (
+          <p className="py-10 text-lg">No publications match both filters. Choose another year or topic.</p>
+        )}
       </div>
     </div>
   );

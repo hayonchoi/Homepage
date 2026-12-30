@@ -1,18 +1,4 @@
-import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15 }
-  }
-};
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
-};
+import { ButtonLink, PageHeader, textLink } from "@/components/site";
 
 const BASE = import.meta.env.BASE_URL;
 const collaborators = [
@@ -46,84 +32,35 @@ const collaborators = [
 
 export default function Collaborations() {
   return (
-    <div className="min-h-screen bg-gray-50 pt-12 pb-24">
-      <div className="container mx-auto px-6 md:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl mb-16"
-        >
-          <h1 className="font-serif text-5xl md:text-6xl font-bold text-primary mb-6">Collaborations</h1>
-          <p className="text-xl text-gray-600 leading-relaxed">
-            STEP Lab collaborates with leading research groups around the world to advance our understanding of environmental exposures and their impacts on public health.
-          </p>
-        </motion.div>
+    <div>
+      <PageHeader title="Collaborations">
+        STEP Lab collaborates with leading research groups around the world to advance our understanding of environmental exposures and their impacts on public health.
+      </PageHeader>
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
-        >
-          {collaborators.map((collab) => (
-            <motion.div
-              key={collab.id}
-              variants={fadeInUp}
-              className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col"
-            >
-              {/* Top logo panel */}
-              <div className="bg-primary/5 flex flex-col items-center justify-center py-10 px-8 gap-4 border-b border-gray-100">
-                <img
-                  src={collab.logo}
-                  alt={collab.institution}
-                  className="h-16 w-auto max-w-[180px] object-contain"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = "none";
-                  }}
-                />
-                <div className="text-center">
-                  <p className="text-xs font-semibold text-primary/60 mb-0.5">{collab.institution}</p>
-                  <span className="text-xs text-gray-400 font-medium">{collab.location}</span>
-                </div>
+      <div className="bg-white">
+        {collaborators.map((c) => (
+          <section key={c.id} className="wrap">
+            <div className="grid gap-8 border-t border-border py-16 md:py-20 lg:grid-cols-[4fr_7fr] lg:gap-20">
+              <div>
+                <img src={c.logo} alt={c.institution} loading="lazy" className="h-20 w-auto max-w-[220px] object-contain object-left" />
+                <p className="mt-6 text-muted-foreground">{c.department}<br />{c.location}</p>
               </div>
-
-              {/* Content */}
-              <div className="flex-1 p-8">
-                <div className="mb-1">
-                  <span className="text-xs font-bold tracking-widest uppercase text-accent">{collab.department}</span>
-                </div>
-                <h2 className="font-serif text-2xl font-bold text-primary mb-1">{collab.lab}</h2>
-                <p className="text-sm text-gray-400 mb-1">PI: <span className="font-medium text-gray-600">{collab.pi}</span></p>
-                <div className="w-10 h-0.5 bg-accent/40 my-4"></div>
-
-                <p className="text-gray-600 leading-relaxed text-sm mb-5">{collab.description}</p>
-
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {collab.topics.map((topic) => (
-                    <span
-                      key={topic}
-                      className="text-xs px-3 py-1 rounded-full bg-accent/10 text-accent font-medium"
-                    >
-                      {topic}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href={collab.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-accent transition-colors group"
-                >
-                  Visit Lab Website
-                  <ExternalLink size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
+              <div>
+                <h2 className="text-4xl md:text-5xl">{c.lab}</h2>
+                <p className="mt-3 text-lg text-muted-foreground">{c.pi}</p>
+                <p className="mt-6 max-w-[42em] text-[17px] leading-relaxed">{c.description}</p>
+                <p className="mt-5 max-w-[42em]"><strong className="font-semibold">Topics:</strong> {c.topics.join(", ")}</p>
+                <a href={c.url} target="_blank" rel="noopener noreferrer" className={`mt-5 inline-block ${textLink}`}>Visit the {c.lab} website</a>
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
+            </div>
+          </section>
+        ))}
       </div>
+
+      <section className="wrap grid gap-7 py-20 md:py-28 lg:grid-cols-[5fr_6fr] lg:items-end lg:gap-24">
+        <h2 className="text-4xl md:text-[52px]">Have a question we could study together?</h2>
+        <div><ButtonLink href="/contact#partners">Work with us</ButtonLink></div>
+      </section>
     </div>
   );
 }
