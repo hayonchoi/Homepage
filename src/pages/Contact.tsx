@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ButtonLink, PageHeader } from "@/components/site";
 
+const BASE = import.meta.env.BASE_URL;
 const EMAIL = "hayon.michelle@kaist.ac.kr";
 
 const lookingFor = [
@@ -36,7 +37,24 @@ export default function Contact() {
 
       <section id="students" className="scroll-mt-20 bg-white py-16 md:py-24">
         <div className="wrap grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-24">
-          <h2 className="text-4xl md:text-[52px]">For students</h2>
+          <div>
+            <h2 className="text-4xl md:text-[52px]">For students</h2>
+            {/* 학생 모집 릴스 (public/films/join-step-lab.mp4) */}
+            <figure className="mt-8 max-w-[320px]">
+              <video
+                className="aspect-[9/16] w-full rounded bg-[#050b10]"
+                src={`${BASE}films/join-step-lab.mp4`}
+                poster={`${BASE}films/join-step-lab.jpg`}
+                aria-label="Join STEP Lab, a short film in Korean"
+                controls
+                playsInline
+                preload="none"
+              />
+              <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Will you join our lab? 28 seconds, in Korean. The scenes are AI-generated.
+              </figcaption>
+            </figure>
+          </div>
           <div>
             <Block title="Graduate students (Ph.D. / M.S.)">
               <p>
