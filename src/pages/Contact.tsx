@@ -43,15 +43,15 @@ export default function Contact() {
             <figure className="mt-8 max-w-[320px]">
               <video
                 className="aspect-[9/16] w-full rounded bg-[#050b10]"
-                src={`${BASE}films/join-step-lab.mp4`}
-                poster={`${BASE}films/join-step-lab.jpg`}
-                aria-label="Join STEP Lab, a short film in Korean"
+                src={`${BASE}films/join-step-lab.mp4?v=2`}
+                poster={`${BASE}films/join-step-lab.jpg?v=2`}
+                aria-label="Join STEP Lab, a short film in Korean with English subtitles"
                 controls
                 playsInline
                 preload="none"
               />
               <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Will you join our lab? 28 seconds, in Korean. The scenes are AI-generated.
+                Will you join our lab? 28 seconds, in Korean with English subtitles. The scenes are AI-generated.
               </figcaption>
             </figure>
           </div>
